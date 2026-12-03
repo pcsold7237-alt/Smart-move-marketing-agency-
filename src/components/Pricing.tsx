@@ -24,7 +24,7 @@ export const Pricing: React.FC<PricingProps> = ({ packages, onSelectPackage, hea
   }));
 
   return (
-    <section id="pricing" className="relative bg-mist overflow-hidden">
+    <section id="pricing" className="section-full relative bg-mist overflow-hidden">
       <PricingBlock
         plans={plans}
         title={heading || 'Simple, Transparent Pricing'}

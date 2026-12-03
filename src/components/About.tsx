@@ -44,7 +44,7 @@ export const About: React.FC<AboutProps> = ({ settings, onOpenAudit, servicesCou
   ];
 
   return (
-    <section id="about" className="relative bg-white py-16 sm:py-20 lg:py-24 overflow-hidden">
+    <section id="about" className="section-full relative bg-white py-16 sm:py-20 lg:py-24 overflow-hidden">
       <div className="site-container">
         <Reveal className="text-center max-w-3xl mx-auto">
           <Eyebrow>About Us</Eyebrow>

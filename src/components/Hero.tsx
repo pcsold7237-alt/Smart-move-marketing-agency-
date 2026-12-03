@@ -37,8 +37,8 @@ export const Hero: React.FC<HeroProps> = ({ settings, onOpenAudit, reviewCount =
   });
 
   return (
-    <section id="hero" className="relative bg-mist pt-[72px] overflow-hidden">
-      <div className="site-container py-12 sm:py-16 lg:py-20">
+    <section id="hero" className="relative bg-mist pt-[72px] overflow-hidden flex flex-col justify-center min-h-[calc(100svh-62px)]">
+      <div className="site-container w-full py-12 sm:py-16 lg:py-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Copy */}
           <div>

@@ -3,7 +3,7 @@ import { ArrowUpRight, Check, Play, Star } from 'lucide-react';
 import { SiteSettings, CaseStudy, Testimonial } from '../types';
 import { Eyebrow, Modal, PillButton, Reveal } from './ui';
 import { reviewMeta } from '../data/reviews';
-import TiltCascadeCarousel from '@/components/ui/tilt-cascade-carousel';
+import CardDeckCarousel from '@/components/ui/card-deck-carousel';
 
 // Square, padded version of each review screenshot (public/reviews) so the curved band never crops text.
 const reviewCard = (src: string) => src.replace(/^\/(\d+)\.jpeg$/, '/reviews/review-$1.jpg');
@@ -28,6 +28,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({
 }) => {
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
   const [selectedReview, setSelectedReview] = useState<Testimonial | null>(null);
+  const [deckIndex, setDeckIndex] = useState(0);
 
   // CMS case studies (shown only when the admin has added some).
   const wins: Win[] = caseStudies.map((c) => ({
@@ -43,7 +44,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({
   const reviews = testimonials.filter((t) => reviewMeta(t.id).screenshot);
 
   return (
-    <section id="portfolio" className="relative bg-mist py-16 sm:py-20 lg:py-24">
+    <section id="portfolio" className="section-full relative bg-mist py-16 sm:py-20 lg:py-24">
       <div className="site-container">
         <Reveal className="text-center max-w-2xl mx-auto">
           <Eyebrow>Our Work</Eyebrow>
@@ -140,29 +141,36 @@ export const Portfolio: React.FC<PortfolioProps> = ({
               <Eyebrow>Client Reviews</Eyebrow>
               <h3 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.15]">What Our Clients Say</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-body">
-                Real reviews from real clients. Swipe through, and tap the review in front to read it in full.
+                Real reviews from real clients. Swipe the top card away to see the next one.
               </p>
             </Reveal>
-            {/* Tilt cascade carousel of the real review screenshots (square, uncropped cards) */}
-            <TiltCascadeCarousel
-              items={reviews.map((t) => ({
+            {/* Card deck of the real review screenshots (square, uncropped cards) */}
+            <CardDeckCarousel
+              slides={reviews.map((t) => ({
+                image: reviewCard(reviewMeta(t.id).screenshot),
                 title: t.name,
                 caption: t.metric,
-                src: reviewCard(reviewMeta(t.id).screenshot),
                 alt: `Review from ${t.name}`,
               }))}
-              height="clamp(440px, 70vmin, 600px)"
-              slideSize="clamp(220px, 46vmin, 380px)"
-              defaultIndex={Math.min(3, Math.max(reviews.length - 1, 0))}
-              loop
-              autoplay={3500}
+              height="clamp(700px, 100svh, 1000px)"
+              cardWidth="min(88vw, 620px)"
+              aspect="1 / 1"
+              scatter={7}
+              autoplay={5000}
               background="transparent"
-              color="#0f1913"
-              fontFamily='"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif'
+              ink="#0f1913"
               ariaLabel="Client reviews"
-              onSelect={(_, i) => setSelectedReview(reviews[i])}
-              className="mt-4"
+              onChange={setDeckIndex}
+              className="mt-2"
             />
+            <div className="-mt-4 text-center">
+              <button
+                onClick={() => reviews[deckIndex] && setSelectedReview(reviews[deckIndex])}
+                className="text-sm font-semibold text-forest underline underline-offset-4 decoration-forest/30 hover:decoration-forest cursor-pointer"
+              >
+                Read this review in full
+              </button>
+            </div>
           </div>
         )}
 
