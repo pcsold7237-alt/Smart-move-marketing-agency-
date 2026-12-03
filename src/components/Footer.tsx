@@ -12,9 +12,7 @@ interface FooterProps {
 
 const quickLinks = [
   { name: 'About Us', id: 'about' },
-  { name: 'Services', id: 'services' },
   { name: 'Our Work', id: 'portfolio' },
-  { name: 'Process', id: 'process' },
   { name: 'Pricing', id: 'pricing' },
   { name: 'Blog', id: 'blog' },
   { name: 'Contact', id: 'contact' },
@@ -154,7 +152,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, services = [], onOpenA
             <ul className="mt-5 space-y-3 text-[14px]">
               {services.slice(0, 7).map((s) => (
                 <li key={s.id}>
-                  <a href="#services" onClick={(e) => go(e, 'services')} className="hover:text-leaf transition-colors">
+                  <a href="#contact" onClick={(e) => go(e, 'contact')} className="hover:text-leaf transition-colors">
                     {s.title}
                   </a>
                 </li>

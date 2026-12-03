@@ -60,7 +60,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({
             {heading || 'Work That Drives Results'}
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-body">
-            Real campaigns, real clients. Watch a full case study walkthrough, then see what our clients say about
+            Real campaigns, real clients. Watch a full case study walkthrough and see what our clients say about
             the results.
           </p>
         </Reveal>
@@ -143,11 +143,6 @@ export const Portfolio: React.FC<PortfolioProps> = ({
           </div>
         )}
 
-        <Reveal className="mt-10 text-center">
-          <PillButton href="#testimonials" variant="dark">
-            Read All Client Reviews
-          </PillButton>
-        </Reveal>
       </div>
 
       {/* Client review screenshot */}

@@ -14,9 +14,7 @@ interface NavbarProps {
 const navLinks = [
   { name: 'Home', id: 'hero' },
   { name: 'About', id: 'about' },
-  { name: 'Services', id: 'services' },
   { name: 'Work', id: 'portfolio' },
-  { name: 'Reviews', id: 'testimonials' },
   { name: 'Pricing', id: 'pricing' },
   { name: 'Blog', id: 'blog' },
   { name: 'Contact', id: 'contact' },

@@ -14,13 +14,9 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { SiteSettings, ServiceItem, CaseStudy, Testimonial, TeamMember, PricingPackage, BlogPost, TrustedCompany, FAQItem } from './types';
 import { initialSiteSettings, initialServices, initialCaseStudies, initialTestimonials, initialTeam, initialPricing, initialBlogPosts, initialTrustedCompanies, initialFaqs } from './data/initialData';
 
-const Services = lazy(() => import('./components/Services').then((m) => ({ default: m.Services })));
 const Portfolio = lazy(() => import('./components/Portfolio').then((m) => ({ default: m.Portfolio })));
-const ProcessTimeline = lazy(() => import('./components/ProcessTimeline').then((m) => ({ default: m.ProcessTimeline })));
-const Testimonials = lazy(() => import('./components/Testimonials').then((m) => ({ default: m.Testimonials })));
 const Team = lazy(() => import('./components/Team').then((m) => ({ default: m.Team })));
 const Pricing = lazy(() => import('./components/Pricing').then((m) => ({ default: m.Pricing })));
-const Faqs = lazy(() => import('./components/Faqs').then((m) => ({ default: m.Faqs })));
 const Blog = lazy(() => import('./components/Blog').then((m) => ({ default: m.Blog })));
 const Contact = lazy(() => import('./components/Contact').then((m) => ({ default: m.Contact })));
 const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
@@ -37,7 +33,7 @@ export default function App() {
   const [pricing, setPricing] = useState<PricingPackage[]>(initialPricing);
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>(initialBlogPosts);
   const [, setTrustedCompanies] = useState<TrustedCompany[]>(initialTrustedCompanies);
-  const [faqs, setFaqs] = useState<FAQItem[]>(initialFaqs);
+  const [, setFaqs] = useState<FAQItem[]>(initialFaqs);
 
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [prefilledPackage, setPrefilledPackage] = useState<string | undefined>(undefined);
@@ -106,7 +102,6 @@ export default function App() {
   const closeVideoModal = useCallback(() => setActiveVideoUrl(null), []);
   const openAudit = useCallback(() => scrollToContact(), [scrollToContact]);
   const noop = useCallback(() => {}, []);
-  const onSelectServiceForAudit = useCallback((title: string) => scrollToContact(`Service: ${title}`), [scrollToContact]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -128,14 +123,6 @@ export default function App() {
           <About settings={settings} onOpenAudit={openAudit} servicesCount={services.length} />
 
           <Suspense fallback={<SectionFallback />}>
-            <Services services={services} onSelectServiceForAudit={onSelectServiceForAudit} heading={settings.servicesHeading} />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <ProcessTimeline onOpenAudit={openAudit} />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
             <Portfolio
               caseStudies={caseStudies}
               testimonials={testimonials}
@@ -147,19 +134,11 @@ export default function App() {
           </Suspense>
 
           <Suspense fallback={<SectionFallback />}>
-            <Testimonials testimonials={testimonials} onOpenVideoModal={openVideoModal} heading={settings.testimonialsHeading} />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
             <Team team={team} heading={settings.teamHeading} settings={settings} />
           </Suspense>
 
           <Suspense fallback={<SectionFallback />}>
             <Pricing packages={pricing} onSelectPackage={scrollToContact} heading={settings.pricingHeading} />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <Faqs faqs={faqs} heading={settings.faqHeading} onOpenAudit={openAudit} />
           </Suspense>
 
           <Suspense fallback={<SectionFallback />}>
