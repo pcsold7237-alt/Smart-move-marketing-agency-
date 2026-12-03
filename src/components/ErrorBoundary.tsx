@@ -56,13 +56,13 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
       }
 
       return (
-        <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-[#05080c] text-center">
+        <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-mist text-center">
           <div className="max-w-md space-y-4">
-            <p className="text-white font-bold text-lg">Something went wrong.</p>
-            <p className="text-gray-400 text-xs break-words">{this.state.error.message}</p>
+            <p className="text-ink font-bold text-lg">Something went wrong.</p>
+            <p className="text-body text-xs break-words">{this.state.error.message}</p>
             <button
               onClick={() => window.location.reload()}
-              className="px-5 py-2.5 rounded-xl bg-[#B7FF00] text-black text-xs font-bold"
+              className="px-5 py-2.5 rounded-full bg-forest text-lime text-sm font-semibold"
             >
               Reload Page
             </button>

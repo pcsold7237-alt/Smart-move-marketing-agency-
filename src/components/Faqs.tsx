@@ -1,60 +1,71 @@
 import React, { useState } from 'react';
+import { Plus } from 'lucide-react';
 import { FAQItem } from '../types';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { Eyebrow, PillButton, Reveal } from './ui';
 
 interface FaqsProps {
   faqs: FAQItem[];
   heading?: string;
+  onOpenAudit?: () => void;
+  contactPhone?: string;
 }
 
-export const Faqs: React.FC<FaqsProps> = ({ faqs, heading }) => {
+export const Faqs: React.FC<FaqsProps> = ({ faqs, heading, onOpenAudit }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   if (!faqs || faqs.length === 0) return null;
 
   return (
-    <section className="py-24 bg-[#070A0F] relative overflow-hidden">
-      <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono uppercase tracking-widest">
-            <HelpCircle className="w-3.5 h-3.5" /> Frequently Asked Questions
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-display">
-            {heading || "Everything You Need To Know"}
+    <section id="faq" className="relative bg-white py-20 sm:py-28">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <Reveal className="lg:col-span-5">
+          <Eyebrow>FAQ</Eyebrow>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.15]">
+            {heading || 'Everything You Need To Know'}
           </h2>
-          <p className="text-gray-400 text-xs sm:text-sm">
-            Got questions about our growth retainers, paid ads, or development process? We have answers.
+          <p className="mt-4 text-[15px] leading-relaxed text-body">
+            Questions about our retainers, paid ads or onboarding? Here are quick answers — and we are one message
+            away for anything else.
           </p>
-        </div>
+          {onOpenAudit && (
+            <PillButton onClick={onOpenAudit} className="mt-8">
+              Ask Us Directly
+            </PillButton>
+          )}
+        </Reveal>
 
-        <div className="space-y-4">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
+        <div className="lg:col-span-7 space-y-4">
+          {faqs.map((faq, i) => {
+            const isOpen = openIndex === i;
             return (
-              <div
-                key={faq.id}
-                className="rounded-2xl glass-card border border-gray-800 overflow-hidden transition-all duration-300"
-              >
-                <button
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-gray-900/40 transition-colors"
+              <Reveal key={faq.id} delay={0.06 * i}>
+                <div
+                  className={`rounded-[22px] transition-colors duration-500 ${isOpen ? 'bg-forest' : 'bg-mist hover:bg-[#eceeea]'}`}
                 >
-                  <span className="text-sm sm:text-base font-bold text-white font-sans">
-                    {faq.question}
-                  </span>
-                  <div className={`p-2 rounded-xl bg-gray-900 border border-gray-800 text-cyan-400 transition-transform ${isOpen ? 'rotate-180 bg-cyan-500/10 border-cyan-500/30' : ''}`}>
-                    <ChevronDown className="w-4 h-4" />
+                  <button
+                    onClick={() => setOpenIndex(isOpen ? null : i)}
+                    aria-expanded={isOpen}
+                    className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer"
+                  >
+                    <span className={`text-[16px] font-semibold ${isOpen ? 'text-white' : 'text-ink'}`}>{faq.question}</span>
+                    <span
+                      className={`grid place-items-center w-9 h-9 shrink-0 rounded-full transition-all duration-500 ${
+                        isOpen ? 'bg-lime text-forest-deep rotate-45' : 'bg-white text-ink'
+                      }`}
+                    >
+                      <Plus className="w-4 h-4" strokeWidth={2.5} />
+                    </span>
+                  </button>
+                  <div
+                    className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+                      isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="px-5 sm:px-6 pb-6 text-[14.5px] leading-relaxed text-white/75">{faq.answer}</p>
+                    </div>
                   </div>
-                </button>
-
-                {isOpen && (
-                  <div className="px-6 pb-6 pt-0 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-gray-800/60 pt-4 animate-fadeIn">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
+                </div>
+              </Reveal>
             );
           })}
         </div>

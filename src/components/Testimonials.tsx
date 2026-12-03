@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Star, Quote, ChevronLeft, ChevronRight, ShieldCheck, Check, Sparkles } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Quote, Star, BadgeCheck } from 'lucide-react';
 import { Testimonial } from '../types';
+import { Eyebrow, Modal, Reveal } from './ui';
+import { reviewMeta } from '../data/reviews';
 
 interface TestimonialsProps {
   testimonials: Testimonial[];
@@ -8,267 +10,160 @@ interface TestimonialsProps {
   heading?: string;
 }
 
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('');
+
 export const Testimonials: React.FC<TestimonialsProps> = ({ testimonials, heading }) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [progress, setProgress] = useState(0);
+  const track = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+  const [open, setOpen] = useState<Testimonial | null>(null);
 
-  const nextSlide = () => {
-    if (!testimonials || testimonials.length === 0) return;
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-    setProgress(0);
+  const step = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>('[data-card]');
+    const amount = card ? card.offsetWidth + 20 : el.clientWidth * 0.8;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (dir === 1 && el.scrollLeft >= maxScroll - 4) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+    } else {
+      el.scrollBy({ left: dir * amount, behavior: 'smooth' });
+    }
   };
 
-  const prevSlide = () => {
-    if (!testimonials || testimonials.length === 0) return;
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-    setProgress(0);
+  const onScroll = () => {
+    const el = track.current;
+    if (!el) return;
+    setAtStart(el.scrollLeft < 8);
+    setAtEnd(el.scrollLeft > el.scrollWidth - el.clientWidth - 8);
   };
 
+  // Gentle autoplay, paused on hover/focus or for reduced-motion users.
   useEffect(() => {
-    if (!isPlaying) return;
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          nextSlide();
-          return 0;
-        }
-        return prev + 1.67; // approx 6 seconds total
-      });
-    }, 100);
-    return () => clearInterval(interval);
-  }, [isPlaying, currentIndex, testimonials]);
-
-  const handlePauseToggle = () => {
-    setIsPlaying(!isPlaying);
-  };
-
-  const activeTestimonial = testimonials && testimonials.length > 0
-    ? (testimonials[currentIndex] || testimonials[0])
-    : null;
-
-  // Map each testimonial ID to its corresponding uploaded image
-  // NOTE: verified against actual image content on 2026-08-20 — the old mapping
-  // was shifted by one slot for every client after Future Tour.
-  const getImagePath = (id: string): string => {
-    switch (id) {
-      case 'test-future-tour':
-        return '/1.jpeg';
-      case 'test-haga-bagel':
-        return '/3.jpeg';
-      case 'test-ecomascendx':
-        return '/4.jpeg';
-      case 'test-easygo':
-        return '/5.jpeg';
-      case 'test-sikis-salon':
-        return '/6.jpeg';
-      case 'test-dr-aniqa':
-        return '/7.jpeg';
-      case 'test-nexus-ai':
-        // Nexus AI never had a real client screenshot uploaded (2.jpeg was a
-        // duplicate of 1.jpeg / Future Tour). 8.jpeg is a generated placeholder
-        // card matching the site's Google-review style — swap for the real
-        // screenshot whenever the client sends one.
-        return '/8.jpeg';
-      default:
-        return '/1.jpeg';
-    }
-  };
-
-  // Map each testimonial ID to a punchy one-line hook shown on the left
-  const getOneLineHook = (id: string): string => {
-    switch (id) {
-      case 'test-future-tour':
-        return "Consistent social media management & page optimization generating a massive volume of qualified travel leads.";
-      case 'test-haga-bagel':
-        return "Complete transformation of social media presence with high-quality content and high-converting Facebook campaigns.";
-      case 'test-ecomascendx':
-        return "Audience targeting strategy and ad optimization that brought quality inquiries and expanded our client base.";
-      case 'test-easygo':
-        return "High-quality travel lead generation & optimized ad targeting that consistently converts high-intent buyers.";
-      case 'test-sikis-salon':
-        return "Transformed Instagram presence with creative, professional posts and a noticeable surge in client inquiries.";
-      case 'test-dr-aniqa':
-        return "Highly professional Instagram management with consistent posting and an extremely attractive visual style.";
-      case 'test-nexus-ai':
-        return "Outstanding collaboration designing high-impact campaigns that scaled our brand authority and improved user acquisition.";
-      default:
-        return "Unlocking digital growth with exceptional marketing execution and high-converting media assets.";
-    }
-  };
-
-  // Map each testimonial ID to a category/topic tag
-  const getCategoryTag = (id: string): string => {
-    switch (id) {
-      case 'test-future-tour':
-        return "Lead Gen & Social Management";
-      case 'test-haga-bagel':
-        return "Content & Paid Social";
-      case 'test-ecomascendx':
-        return "Meta Ads & Audience Growth";
-      case 'test-easygo':
-        return "Meta Ads & Quality Leads";
-      case 'test-sikis-salon':
-        return "Aesthetics & Instagram Brand";
-      case 'test-dr-aniqa':
-        return "Medical Brand Aesthetics";
-      case 'test-nexus-ai':
-        return "Conversion Optimization";
-      default:
-        return "Growth Marketing Case";
-    }
-  };
+    if (paused || testimonials.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => step(1), 6000);
+    return () => clearInterval(t);
+  }, [paused, testimonials.length]);
 
   return (
-    <section id="testimonials" className="py-24 relative bg-[#05080c] overflow-hidden border-t border-b border-white/5">
-      {/* Visual Ambient Glow Accents */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#B7FF00]/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute -top-12 -right-12 w-[350px] h-[350px] bg-sky-500/5 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#B7FF00]/5 border border-[#B7FF00]/10 text-[#B7FF00] text-[11px] font-black uppercase tracking-widest font-mono">
-            <Quote className="w-3.5 h-3.5 text-[#B7FF00] fill-[#B7FF00]/10" />
-            <span>Client Proof & Performance</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight font-display leading-tight">
-            {heading || "Clients Reviews"}
-          </h2>
-          <p className="text-[#BFC5D2] text-sm sm:text-base leading-relaxed">
-            Real proof of performance-driven scaling directly from brand founders who partner with Smart Move.
-          </p>
+    <section id="testimonials" className="relative bg-mist py-20 sm:py-28 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <Reveal className="max-w-xl">
+            <Eyebrow>Testimonials</Eyebrow>
+            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.15]">
+              {heading || 'Clients Reviews'}
+            </h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-body">
+              Real words from founders and teams who trusted Smart Move with their growth.
+            </p>
+          </Reveal>
+          <Reveal className="flex gap-3">
+            <button
+              onClick={() => step(-1)}
+              disabled={atStart}
+              aria-label="Previous review"
+              className="grid place-items-center w-12 h-12 rounded-full border border-forest/20 text-ink transition-colors hover:bg-forest hover:text-lime disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-ink cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              onClick={() => step(1)}
+              aria-label="Next review"
+              className="grid place-items-center w-12 h-12 rounded-full bg-forest text-lime transition-colors hover:bg-forest-deep cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </Reveal>
         </div>
+      </div>
 
-        {/* Dynamic Dual Column Slider */}
-        {activeTestimonial ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center max-w-6xl mx-auto mb-16">
-            
-            {/* Left Column - Meta Details & Brand Quote */}
-            <div className="lg:col-span-5 space-y-6 flex flex-col justify-center">
-              
-              {/* Category tag */}
-              <div className="flex">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-[#B7FF00]/15 text-[10px] font-black text-[#B7FF00] tracking-widest uppercase shadow-sm">
-                  <Sparkles className="w-3 h-3 text-[#B7FF00] fill-[#B7FF00]/20" />
-                  <span>{getCategoryTag(activeTestimonial.id)}</span>
-                </div>
-              </div>
-
-              {/* Testimonial Title */}
-              <h3 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-                {activeTestimonial.name}
-              </h3>
-
-              {/* Star rating and verification badges */}
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="flex gap-0.5">
-                  {[...Array(activeTestimonial.rating || 5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
-                  ))}
-                </div>
-                <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px] font-black uppercase tracking-wider">
-                  <Check className="w-2.5 h-2.5 stroke-[3px]" />
-                  <span>Verified Client</span>
-                </div>
-                <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 text-[9px] font-black uppercase tracking-wider">
-                  <span>Featured Partner</span>
-                </div>
-              </div>
-
-              {/* Punchy Custom Summary Quote */}
-              <div className="pl-6 border-l-2 border-[#B7FF00]/30 py-1">
-                <p className="text-white/90 text-lg sm:text-xl font-bold leading-relaxed italic">
-                  "{getOneLineHook(activeTestimonial.id)}"
-                </p>
-              </div>
-
-              {/* Integration label */}
-              <div className="text-[9px] font-mono tracking-widest text-white/30 uppercase pt-4 border-t border-white/10">
-                Platform Integration &bull; Direct Case Artifact
-              </div>
-
-              {/* Controls and Progress row */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4">
-                {/* Progress bar */}
-                <div className="flex items-center gap-3 text-[9px] font-mono tracking-widest text-white/40 font-extrabold">
-                  <span>AUTOPLAY STATUS</span>
-                  <div className="h-[2px] w-20 bg-white/10 relative overflow-hidden rounded-full">
-                    <div 
-                      className="absolute top-0 left-0 h-full bg-[#B7FF00] transition-all duration-100 ease-linear"
-                      style={{ width: `${isPlaying ? progress : 0}%` }}
-                    />
+      {testimonials.length > 0 ? (
+        <div
+          ref={track}
+          onScroll={onScroll}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+          className="no-scrollbar mt-12 flex gap-5 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory scroll-smooth px-4 sm:px-6 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))] scroll-px-4 sm:scroll-px-6 lg:scroll-px-[max(2rem,calc((100vw-80rem)/2+2rem))] pt-2 pb-6"
+        >
+          {testimonials.map((t, i) => {
+            const m = reviewMeta(t.id);
+            return (
+              <Reveal
+                key={t.id}
+                delay={Math.min(i, 3) * 0.08}
+                className="snap-start shrink-0 w-[86%] sm:w-[420px]"
+              >
+                <article data-card className="h-full flex flex-col rounded-[26px] bg-white p-7 sm:p-8">
+                  <div className="flex items-center justify-between">
+                    <span className="grid place-items-center w-12 h-12 rounded-full bg-lime text-forest-deep">
+                      <Quote className="w-5 h-5 fill-current" />
+                    </span>
+                    <div className="flex gap-0.5" aria-label={`${t.rating || 5} out of 5 stars`}>
+                      {Array.from({ length: t.rating || 5 }).map((_, s) => (
+                        <Star key={s} className="w-4 h-4 text-forest fill-lime" />
+                      ))}
+                    </div>
                   </div>
-                  <span>{isPlaying ? 'ACTIVE' : 'PAUSED'}</span>
-                </div>
-
-                {/* Arrow navigation */}
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={prevSlide}
-                    className="w-9 h-9 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-sm"
-                    title="Previous Slide"
-                  >
-                    <ChevronLeft className="w-4 h-4 stroke-[2.5px]" />
-                  </button>
-                  <button
-                    onClick={handlePauseToggle}
-                    className="w-9 h-9 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-sm text-[10px] font-mono font-bold"
-                    title={isPlaying ? "Pause autoplay" : "Play autoplay"}
-                  >
-                    {isPlaying ? "||" : "▶"}
-                  </button>
-                  <button
-                    onClick={nextSlide}
-                    className="w-9 h-9 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-sm"
-                    title="Next Slide"
-                  >
-                    <ChevronRight className="w-4 h-4 stroke-[2.5px]" />
-                  </button>
-                </div>
-              </div>
-
-            </div>
-
-            {/* Right Column - Premium Browser Viewport showing exact client image screenshot */}
-            <div className="lg:col-span-7 flex items-center justify-center">
-              <div className="bg-[#0b0e14]/60 border border-white/5 rounded-[24px] p-4 sm:p-8 flex flex-col shadow-2xl relative w-full max-w-xl overflow-hidden group">
-                {/* Decorative background glow behind the image frame */}
-                <div className="absolute inset-0 bg-[#B7FF00]/3 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-2xl rounded-full pointer-events-none" />
-                
-                {/* Browser Mockup Toolbar */}
-                <div className="flex items-center justify-between pb-4 border-b border-white/5 text-xs text-white/40 mb-4 select-none">
-                  <div className="flex items-center gap-1.5">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                  <span className="mt-6 inline-block self-start rounded-full bg-mist px-3 py-1 text-[11px] font-semibold text-forest">
+                    {m.tag}
+                  </span>
+                  <p className="mt-4 flex-1 text-[15px] leading-relaxed text-ink/85 line-clamp-6">“{t.content}”</p>
+                  <div className="mt-7 pt-6 border-t border-line flex items-center gap-3.5">
+                    <span className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-forest text-sm font-bold text-lime">
+                      {initials(t.name)}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5">
+                        <h3 className="truncate text-[15px] font-semibold">{t.name}</h3>
+                        <BadgeCheck className="w-4 h-4 shrink-0 text-forest" aria-label="Verified client" />
+                      </div>
+                      <p className="truncate text-[12.5px] text-body">
+                        {t.role}
+                        {t.company && t.company !== t.name ? ` · ${t.company}` : ''}
+                      </p>
+                    </div>
                   </div>
-                  <div className="bg-white/5 border border-white/5 rounded-md px-3 py-1 text-[10px] font-mono tracking-wide text-white/50 w-44 sm:w-60 truncate text-center">
-                    smartmove.marketing/reviews/{activeTestimonial.id}
+                  <div className="mt-4 flex items-center justify-between gap-3">
+                    <span className="text-[12px] font-medium text-body">{t.metric}</span>
+                    {m.screenshot && (
+                      <button
+                        onClick={() => setOpen(t)}
+                        className="text-[12.5px] font-semibold text-forest underline underline-offset-4 decoration-forest/30 hover:decoration-forest cursor-pointer"
+                      >
+                        View original review
+                      </button>
+                    )}
                   </div>
-                  <div className="w-8" />
-                </div>
+                </article>
+              </Reveal>
+            );
+          })}
+          <div className="shrink-0 w-1" aria-hidden="true" />
+        </div>
+      ) : (
+        <p className="mt-12 text-center text-sm text-body">No reviews yet.</p>
+      )}
 
-                {/* Exact Image Display frame */}
-                <div className="relative overflow-hidden flex items-center justify-center bg-[#05080c]/80 rounded-xl p-2 sm:p-4 border border-white/5 shadow-inner">
-                  <img loading="lazy" decoding="async" src={getImagePath(activeTestimonial.id)}
-                    alt={activeTestimonial.name}
-                    referrerPolicy="no-referrer"
-                    className="max-h-[380px] w-auto h-auto object-contain rounded-lg shadow-md transition-all duration-500 group-hover:scale-[1.01]"
-                  />
-                </div>
-              </div>
-            </div>
-
-          </div>
-        ) : (
-          <div className="text-center py-12 text-white/40 text-xs">
-            No testimonials available.
+      <Modal open={!!open} onClose={() => setOpen(null)} maxWidth="max-w-lg" label="Original review">
+        {open && (
+          <div className="p-6 sm:p-8">
+            <h3 className="pr-10 text-xl font-bold">{open.name}</h3>
+            <p className="text-sm text-body">{open.metric}</p>
+            <img src={reviewMeta(open.id).screenshot} alt={`Original review from ${open.name}`} className="mt-5 w-full rounded-2xl border border-line" />
           </div>
         )}
-
-        {/* Left empty as the company logo section has been removed */}
-      </div>
+      </Modal>
     </section>
   );
 };

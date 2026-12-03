@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Check, Zap, Calculator, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Check, Calculator, Sparkles } from 'lucide-react';
 import { PricingPackage } from '../types';
+import { Eyebrow, PillButton, Reveal } from './ui';
 
 interface PricingProps {
   packages: PricingPackage[];
@@ -8,249 +9,200 @@ interface PricingProps {
   heading?: string;
 }
 
+const channelsList = ['Meta (IG & FB)', 'TikTok Ads', 'Google & YouTube Ads', 'Organic Short Video'];
+
 export const Pricing: React.FC<PricingProps> = ({ packages, onSelectPackage, heading }) => {
-  // Calculator Interactive State
-  const [adSpend, setAdSpend] = useState<number>(10000); // $10,000/mo default
-  const [selectedChannels, setSelectedChannels] = useState<string[]>(['Meta (IG & FB)', 'TikTok Ads']);
-  const [targetRoas, setTargetRoas] = useState<number>(4.5);
+  const [adSpend, setAdSpend] = useState(10000);
+  const [targetRoas, setTargetRoas] = useState(4.5);
+  const [channels, setChannels] = useState<string[]>(['Meta (IG & FB)', 'TikTok Ads']);
 
-  const channelsList = ['Meta (IG & FB)', 'TikTok Ads', 'Google & YouTube Ads', 'Organic Short Video'];
+  const toggleChannel = (ch: string) =>
+    setChannels((prev) => (prev.includes(ch) ? (prev.length > 1 ? prev.filter((c) => c !== ch) : prev) : [...prev, ch]));
 
-  const toggleChannel = (ch: string) => {
-    if (selectedChannels.includes(ch)) {
-      if (selectedChannels.length > 1) {
-        setSelectedChannels(selectedChannels.filter(c => c !== ch));
-      }
-    } else {
-      setSelectedChannels([...selectedChannels, ch]);
-    }
-  };
-
-  // Projected Monthly Revenue = Ad Spend * Target ROAS
   const projectedRev = Math.round(adSpend * targetRoas);
-  const projectedNetProfit = Math.round(projectedRev - adSpend);
+  const projectedProfit = projectedRev - adSpend;
+  const names = packages.map((p) => p.name);
+  const recommended =
+    (adSpend >= 10000 ? names[2] : adSpend >= 3000 ? names[1] : names[0]) ||
+    (adSpend >= 10000 ? 'Enterprise Dominance' : adSpend >= 3000 ? 'Growth Scale' : 'Starter Velocity');
 
-  const recommendedPackage = adSpend >= 10000
-    ? 'Enterprise Dominance'
-    : adSpend >= 3000
-    ? 'Growth Scale'
-    : 'Starter Velocity';
+  const spendPct = ((adSpend - 1000) / (50000 - 1000)) * 100;
+  const roasPct = ((targetRoas - 2.5) / (8 - 2.5)) * 100;
 
   return (
-    <section id="pricing" className="py-24 relative bg-[#05080c] overflow-hidden">
-      {/* Radial Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[#B7FF00]/5 rounded-full blur-[180px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-white text-xs font-semibold uppercase tracking-wider font-mono">
-            <Zap className="w-3.5 h-3.5 text-[#B7FF00]" />
-            <span>Transparent Investment Plans</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight font-display">
-            {heading || "Predictable Pricing Designed For Maximum Scalable Profit"}
+    <section id="pricing" className="relative bg-forest overflow-hidden">
+      <div className="hatch-strip h-7 border-b border-white/5" aria-hidden="true" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+        <Reveal className="text-center max-w-2xl mx-auto">
+          <Eyebrow dark>Pricing Plans</Eyebrow>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.15] !text-white">
+            {heading || 'Predictable Pricing Designed For Profit'}
           </h2>
-          <p className="text-[#BFC5D2] text-sm sm:text-base leading-relaxed">
-            No hidden fees or bloated retainers. Choose your acceleration tier below or simulate your ROI.
+          <p className="mt-4 text-[15px] leading-relaxed text-white/70">
+            No hidden fees or bloated retainers. Choose your plan below or simulate your ROI.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
-          {packages.map((pkg) => (
-            <div
-              key={pkg.id}
-              className={`group p-8 rounded-3xl bg-[#0f1520]/80 flex flex-col justify-between relative transition-all duration-300 ${
-                pkg.popular
-                  ? 'border-2 border-[#B7FF00] shadow-[0_0_40px_rgba(183,255,0,0.2)] lg:-translate-y-3'
-                  : 'border border-white/10 hover:border-[#B7FF00]/40'
-              }`}
-            >
-              {pkg.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#B7FF00] text-[11px] font-extrabold uppercase tracking-wider text-black shadow-lg flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5 text-black" />
-                  Most Popular Scale Tier
-                </div>
-              )}
-
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-white font-sans">{pkg.name}</h3>
-                  <span className="text-[10px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#BFC5D2] font-mono">
-                    {pkg.recommendedSpend}
-                  </span>
-                </div>
-
-                <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-3xl sm:text-4xl font-black text-white font-mono">${pkg.price.toLocaleString()}</span>
-                  <span className="text-xs text-gray-400 font-medium">{pkg.period}</span>
-                </div>
-
-                <p className="text-xs text-[#BFC5D2] leading-relaxed mb-6">
-                  {pkg.description}
-                </p>
-
-                <div className="space-y-3 pt-4 border-t border-white/10">
-                  <div className="text-[11px] uppercase tracking-wider text-[#B7FF00] font-bold mb-2">Included Deliverables:</div>
-                  {pkg.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-xs text-gray-200">
-                      <Check className="w-4 h-4 text-[#B7FF00] shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-8 mt-6">
-                <button
-                  onClick={() => onSelectPackage(pkg.name)}
-                  className={`w-full py-3.5 rounded-full text-xs font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                    pkg.popular
-                      ? 'bg-[#B7FF00] text-black shadow-[0_0_20px_rgba(183,255,0,0.3)] hover:bg-[#CFFF33]'
-                      : 'bg-white/5 hover:bg-white/10 border border-white/10 text-white hover:border-[#B7FF00]/30'
+        <div className="mt-14 grid lg:grid-cols-3 gap-6 items-stretch">
+          {packages.map((pkg, i) => {
+            const hot = !!pkg.popular;
+            return (
+              <Reveal key={pkg.id} delay={0.08 * i} className="h-full">
+                <article
+                  className={`relative h-full flex flex-col rounded-[28px] p-7 sm:p-8 transition-transform duration-500 hover:-translate-y-1.5 ${
+                    hot ? 'bg-lime text-forest-deep lg:-mt-4 lg:mb-4' : 'bg-forest-card text-white'
                   }`}
                 >
-                  Select {pkg.name}
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          ))}
+                  {hot && (
+                    <span className="absolute -top-3.5 left-8 inline-flex items-center gap-1.5 rounded-full bg-forest-deep px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-lime">
+                      <Sparkles className="w-3.5 h-3.5" /> Most Popular
+                    </span>
+                  )}
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className={`text-xl font-semibold ${hot ? '!text-forest-deep' : '!text-white'}`}>{pkg.name}</h3>
+                    <span
+                      className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold ${
+                        hot ? 'bg-forest-deep/10 text-forest-deep' : 'bg-white/10 text-white/80'
+                      }`}
+                    >
+                      {pkg.recommendedSpend}
+                    </span>
+                  </div>
+                  <div className="mt-6 flex items-baseline gap-1.5">
+                    <span className="text-5xl font-bold tracking-tight">${pkg.price.toLocaleString()}</span>
+                    <span className={`text-sm ${hot ? 'text-forest-deep/70' : 'text-white/60'}`}>{pkg.period}</span>
+                  </div>
+                  <p className={`mt-4 text-[14px] leading-relaxed ${hot ? 'text-forest-deep/80' : 'text-white/70'}`}>
+                    {pkg.description}
+                  </p>
+                  <div className={`my-6 h-px ${hot ? 'bg-forest-deep/15' : 'bg-white/10'}`} />
+                  <ul className="flex-1 space-y-3">
+                    {pkg.features.map((f) => (
+                      <li key={f} className="flex items-start gap-3 text-[14px]">
+                        <span
+                          className={`mt-0.5 grid place-items-center w-5 h-5 shrink-0 rounded-full ${
+                            hot ? 'bg-forest-deep text-lime' : 'bg-lime text-forest-deep'
+                          }`}
+                        >
+                          <Check className="w-3 h-3" strokeWidth={3} />
+                        </span>
+                        <span className={hot ? '' : 'text-white/90'}>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <PillButton
+                    variant={hot ? 'dark' : 'lime'}
+                    onClick={() => onSelectPackage(pkg.name)}
+                    className="mt-8 w-full !py-3.5"
+                  >
+                    Choose {pkg.name}
+                  </PillButton>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
 
-        {/* Interactive Pricing & ROI Calculator Container */}
-        <div className="p-8 sm:p-12 rounded-3xl glass-card border border-[#B7FF00]/30 shadow-2xl relative">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="p-3 rounded-2xl bg-[#B7FF00]/20 text-[#B7FF00] border border-[#B7FF00]/40">
-              <Calculator className="w-6 h-6 text-[#B7FF00]" />
-            </div>
-            <div>
-              <h3 className="text-2xl font-extrabold text-white">Interactive Growth ROI Simulator</h3>
-              <p className="text-xs text-[#BFC5D2]">Estimate your revenue trajectory and recommended agency tier</p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            {/* Calculator Controls */}
-            <div className="lg:col-span-7 space-y-8">
-              {/* Ad Spend Slider */}
+        {/* ROI simulator */}
+        <Reveal className="mt-16" y={40}>
+          <div className="rounded-[28px] bg-white p-6 sm:p-10">
+            <div className="flex items-center gap-4">
+              <span className="grid place-items-center w-12 h-12 rounded-full bg-forest text-lime">
+                <Calculator className="w-5 h-5" />
+              </span>
               <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-300">
-                    Target Monthly Ad Spend ($)
-                  </label>
-                  <span className="text-lg font-black text-[#B7FF00] font-mono">
-                    ${adSpend.toLocaleString()}/mo
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min="1000"
-                  max="50000"
-                  step="1000"
-                  value={adSpend}
-                  onChange={(e) => setAdSpend(Number(e.target.value))}
-                  className="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[#B7FF00]"
-                />
-                <div className="flex justify-between text-[10px] font-mono text-gray-500 mt-1">
-                  <span>$1,000</span>
-                  <span>$25,000</span>
-                  <span>$50,000+</span>
-                </div>
-              </div>
-
-              {/* Target ROAS Slider */}
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-300">
-                    Target ROAS Benchmark
-                  </label>
-                  <span className="text-lg font-black text-[#B7FF00] font-mono">
-                    {targetRoas}x ROAS
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min="2.5"
-                  max="8.0"
-                  step="0.1"
-                  value={targetRoas}
-                  onChange={(e) => setTargetRoas(Number(e.target.value))}
-                  className="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[#B7FF00]"
-                />
-              </div>
-
-              {/* Channels Selector */}
-              <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-gray-300 block mb-3">
-                  Select Acquisition Channels:
-                </label>
-                <div className="grid grid-cols-2 gap-3">
-                  {channelsList.map((ch) => {
-                    const isSelected = selectedChannels.includes(ch);
-                    return (
-                      <button
-                        key={ch}
-                        type="button"
-                        onClick={() => toggleChannel(ch)}
-                        className={`p-3 rounded-xl text-xs font-semibold text-left transition-all cursor-pointer border flex items-center justify-between ${
-                          isSelected
-                            ? 'bg-[#B7FF00]/20 border-[#B7FF00] text-[#B7FF00] shadow-[0_0_15px_rgba(183,255,0,0.2)]'
-                            : 'bg-white/5 border-white/10 text-gray-400 hover:text-white'
-                        }`}
-                      >
-                        <span>{ch}</span>
-                        {isSelected && <Check className="w-4 h-4 text-[#B7FF00]" />}
-                      </button>
-                    );
-                  })}
-                </div>
+                <h3 className="text-xl sm:text-2xl font-bold">Growth ROI Simulator</h3>
+                <p className="text-sm text-body">Estimate your revenue trajectory and the plan that fits.</p>
               </div>
             </div>
 
-            {/* Simulated ROI Results Card */}
-            <div className="lg:col-span-5 flex flex-col justify-between p-6 rounded-2xl bg-gradient-to-br from-[#B7FF00]/10 via-gray-950 to-[#9BE000]/10 border border-[#B7FF00]/30">
-              <div className="space-y-6">
-                <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#B7FF00]">
-                  ESTIMATED REVENUE PROJECTION
-                </div>
-
+            <div className="mt-8 grid lg:grid-cols-12 gap-8 lg:gap-10">
+              <div className="lg:col-span-7 space-y-8">
                 <div>
-                  <div className="text-xs text-gray-400">Projected Monthly Gross Revenue</div>
-                  <div className="text-3xl font-black text-[#B7FF00] font-mono">
-                    ${projectedRev.toLocaleString()}
+                  <div className="flex items-center justify-between gap-3">
+                    <label htmlFor="spend" className="text-sm font-semibold text-ink">Monthly ad spend</label>
+                    <span className="text-lg font-bold text-forest">${adSpend.toLocaleString()}/mo</span>
+                  </div>
+                  <input
+                    id="spend"
+                    type="range"
+                    min={1000}
+                    max={50000}
+                    step={1000}
+                    value={adSpend}
+                    onChange={(e) => setAdSpend(Number(e.target.value))}
+                    className="mt-3 w-full h-2 rounded-full appearance-none cursor-pointer accent-forest"
+                    style={{ background: `linear-gradient(to right, #21432f ${spendPct}%, #e3e6e1 ${spendPct}%)` }}
+                  />
+                  <div className="mt-1.5 flex justify-between text-[11px] text-body">
+                    <span>$1,000</span><span>$25,000</span><span>$50,000+</span>
                   </div>
                 </div>
-
-                <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
-                  <div>
-                    <div className="text-[11px] text-gray-400">Estimated Net Ad Profit</div>
-                    <div className="text-lg font-bold text-[#B7FF00] font-mono">
-                      +${projectedNetProfit.toLocaleString()}
-                    </div>
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <label htmlFor="roas" className="text-sm font-semibold text-ink">Target ROAS</label>
+                    <span className="text-lg font-bold text-forest">{targetRoas.toFixed(1)}x</span>
                   </div>
-                  <div>
-                    <div className="text-[11px] text-gray-400">Recommended Tier</div>
-                    <div className="text-sm font-bold text-[#B7FF00] font-mono">
-                      {recommendedPackage}
-                    </div>
+                  <input
+                    id="roas"
+                    type="range"
+                    min={2.5}
+                    max={8}
+                    step={0.1}
+                    value={targetRoas}
+                    onChange={(e) => setTargetRoas(Number(e.target.value))}
+                    className="mt-3 w-full h-2 rounded-full appearance-none cursor-pointer accent-forest"
+                    style={{ background: `linear-gradient(to right, #21432f ${roasPct}%, #e3e6e1 ${roasPct}%)` }}
+                  />
+                </div>
+                <div>
+                  <span className="text-sm font-semibold text-ink">Acquisition channels</span>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {channelsList.map((ch) => {
+                      const on = channels.includes(ch);
+                      return (
+                        <button
+                          key={ch}
+                          type="button"
+                          onClick={() => toggleChannel(ch)}
+                          aria-pressed={on}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                            on ? 'bg-forest text-lime' : 'bg-mist text-body hover:text-ink'
+                          }`}
+                        >
+                          {on && <Check className="w-3.5 h-3.5" strokeWidth={3} />}
+                          {ch}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
 
-              <div className="pt-6">
-                <button
-                  onClick={() => onSelectPackage(recommendedPackage)}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#B7FF00] to-[#9BE000] text-xs font-extrabold text-black shadow-[0_0_20px_rgba(183,255,0,0.4)] flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.02] transition-all"
-                >
-                  <ShieldCheck className="w-4 h-4 text-black" />
-                  Lock In Calculated Audit Strategy
-                </button>
+              <div className="lg:col-span-5 flex flex-col justify-between rounded-[22px] bg-forest p-6 sm:p-7 text-white">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-lime">Estimated projection</div>
+                  <div className="mt-4 text-sm text-white/70">Projected monthly revenue</div>
+                  <div className="text-4xl font-bold tracking-tight text-white">${projectedRev.toLocaleString()}</div>
+                  <div className="mt-6 grid grid-cols-2 gap-4 border-t border-white/10 pt-5">
+                    <div>
+                      <div className="text-[12px] text-white/60">Net ad profit</div>
+                      <div className="text-lg font-semibold text-lime">+${projectedProfit.toLocaleString()}</div>
+                    </div>
+                    <div>
+                      <div className="text-[12px] text-white/60">Recommended plan</div>
+                      <div className="text-lg font-semibold text-lime">{recommended}</div>
+                    </div>
+                  </div>
+                </div>
+                <PillButton variant="lime" onClick={() => onSelectPackage(recommended)} className="mt-7 w-full">
+                  Get This Strategy
+                </PillButton>
+                <p className="mt-3 text-[11px] text-white/50">Estimates only — actual results depend on offer, market and creative.</p>
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

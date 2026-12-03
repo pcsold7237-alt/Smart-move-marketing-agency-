@@ -1,115 +1,84 @@
 import { useState, useEffect } from 'react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
+import { Cookie } from 'lucide-react';
 
+/** Thin lime reading-progress line pinned to the very top of the viewport. */
 export function ScrollProgressBar() {
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const progress = (window.scrollY / totalHeight) * 100;
-        setScrollProgress(progress);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 });
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-gray-900/50">
-      <div
-        className="h-full bg-gradient-to-r from-[#B7FF00] via-[#9BE000] to-[#CFFF33] transition-all duration-150 ease-out shadow-[0_0_12px_#B7FF00]"
-        style={{ width: `${scrollProgress}%` }}
-      />
-    </div>
-  );
-}
-
-export function CustomCursorGlow() {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    let ticking = false;
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setPosition({ x: e.clientX, y: e.clientY });
-          if (!visible) setVisible(true);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    const handleMouseLeave = () => setVisible(false);
-
-    window.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseleave', handleMouseLeave);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseleave', handleMouseLeave);
-    };
-  }, [visible]);
-
-  if (!visible) return null;
-
-  return (
-    <div
-      className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 hidden md:block"
-      style={{
-        background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgba(183, 255, 0, 0.05), transparent 80%)`,
-      }}
+    <motion.div
+      aria-hidden="true"
+      className="fixed top-0 left-0 right-0 z-[55] h-[3px] origin-left bg-lime"
+      style={{ scaleX }}
     />
   );
 }
 
+const COOKIE_KEY = 'smartmove_cookie_accepted';
+
 export function CookieBanner() {
-  const [accepted, setAccepted] = useState(true);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem('smartmove_cookie_accepted');
-    if (!stored) {
-      setAccepted(false);
+    try {
+      if (!localStorage.getItem(COOKIE_KEY)) {
+        const t = setTimeout(() => setVisible(true), 1800);
+        return () => clearTimeout(t);
+      }
+    } catch {
+      /* storage unavailable — skip the banner */
     }
   }, []);
 
-  const handleAccept = () => {
-    localStorage.setItem('smartmove_cookie_accepted', 'true');
-    setAccepted(true);
+  const choose = (value: 'true' | 'essential') => {
+    try {
+      localStorage.setItem(COOKIE_KEY, value);
+    } catch {
+      /* ignore */
+    }
+    setVisible(false);
   };
 
-  if (accepted) return null;
-
   return (
-    <div className="fixed bottom-6 left-6 z-40 max-w-md p-5 rounded-2xl glass-card border border-[#B7FF00]/20 shadow-2xl backdrop-blur-xl animate-bounce-subtle">
-      <div className="flex items-start gap-3">
-        <div className="p-2.5 rounded-xl bg-[#B7FF00]/10 text-[#B7FF00] border border-[#B7FF00]/30">
-          🍪
-        </div>
-        <div className="flex-1">
-          <h4 className="text-sm font-semibold text-white">Cookie & Performance Telemetry</h4>
-          <p className="text-xs text-[#BFC5D2] mt-1 leading-relaxed">
-            We use essential cookies and anonymized performance analytics to optimize your growth audit session experience.
-          </p>
-          <div className="flex items-center gap-3 mt-3">
-            <button
-              onClick={handleAccept}
-              className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#B7FF00] to-[#9BE000] text-xs font-extrabold text-black hover:opacity-90 transition-opacity cursor-pointer shadow-[0_0_15px_rgba(183,255,0,0.3)]"
-            >
-              Accept All
-            </button>
-            <button
-              onClick={handleAccept}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition-colors cursor-pointer"
-            >
-              Essential Only
-            </button>
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          role="dialog"
+          aria-label="Cookie preferences"
+          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm z-40 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-20px_rgba(15,25,19,0.45)] ring-1 ring-line"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 30 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="flex items-start gap-3">
+            <span className="grid place-items-center w-10 h-10 shrink-0 rounded-full bg-lime text-forest-deep">
+              <Cookie className="w-5 h-5" />
+            </span>
+            <div>
+              <h4 className="text-[15px] font-semibold">We value your privacy</h4>
+              <p className="mt-1 text-[13px] leading-relaxed text-body">
+                We use essential cookies and anonymized analytics to improve your experience.
+              </p>
+              <div className="mt-4 flex items-center gap-2">
+                <button
+                  onClick={() => choose('true')}
+                  className="rounded-full bg-forest px-4 py-2 text-[13px] font-semibold text-lime hover:bg-forest-deep transition-colors cursor-pointer"
+                >
+                  Accept all
+                </button>
+                <button
+                  onClick={() => choose('essential')}
+                  className="rounded-full px-4 py-2 text-[13px] font-semibold text-body hover:text-ink hover:bg-mist transition-colors cursor-pointer"
+                >
+                  Essential only
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

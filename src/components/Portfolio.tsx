@@ -1,225 +1,238 @@
 import React, { useState } from 'react';
-import { BarChart2, Sparkles, ArrowUpRight, CheckCircle2, Play, Video } from 'lucide-react';
-import { SiteSettings, CaseStudy } from '../types';
+import { ArrowUpRight, Check, Play } from 'lucide-react';
+import { SiteSettings, CaseStudy, Testimonial } from '../types';
+import { Eyebrow, Modal, PillButton, Reveal } from './ui';
+import { reviewMeta } from '../data/reviews';
 
 interface PortfolioProps {
   caseStudies: CaseStudy[];
+  testimonials?: Testimonial[];
   onOpenVideoModal?: (videoUrl: string) => void;
   onOpenAudit: () => void;
   heading?: string;
   settings?: SiteSettings;
 }
 
-export const Portfolio: React.FC<PortfolioProps> = ({ caseStudies = [], onOpenVideoModal, onOpenAudit, heading, settings }) => {
+type Win = { id: string; tag: string; title: string; client: string; image: string; onOpen: () => void };
+
+export const Portfolio: React.FC<PortfolioProps> = ({
+  caseStudies = [],
+  testimonials = [],
+  onOpenVideoModal,
+  onOpenAudit,
+  heading,
+}) => {
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
-  const brandName = settings?.logoText || "Smart Move Marketing Agency";
+  const [selectedReview, setSelectedReview] = useState<Testimonial | null>(null);
+
+  // Prefer real case studies from the CMS; otherwise showcase verified client wins.
+  const wins: Win[] =
+    caseStudies.length > 0
+      ? caseStudies.map((c) => ({
+          id: c.id,
+          tag: c.category,
+          title: c.title,
+          client: `${c.client}${c.roas ? ` · ${c.roas}` : ''}`,
+          image: c.image,
+          onOpen: () => setSelectedCase(c),
+        }))
+      : testimonials
+          .filter((t) => reviewMeta(t.id).screenshot)
+          .slice(0, 4)
+          .map((t) => {
+            const m = reviewMeta(t.id);
+            return {
+              id: t.id,
+              tag: m.tag,
+              title: m.hook || t.content,
+              client: t.company || t.name,
+              image: m.screenshot,
+              onOpen: () => setSelectedReview(t),
+            };
+          });
 
   return (
-    <section id="portfolio" className="py-24 relative bg-[#05080c] overflow-hidden">
-      {/* Background radial accent */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[#B7FF00]/5 rounded-full blur-[180px] pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-white text-xs font-semibold uppercase tracking-wider font-mono">
-            <BarChart2 className="w-3.5 h-3.5 text-[#B7FF00]" />
-            <span>Verified Case Study Breakdown</span>
-          </div>
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight font-display">
-            {heading || "Case Studies That Prove Predictable Revenue Scale"}
+    <section id="portfolio" className="relative bg-white py-20 sm:py-28">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="text-center max-w-2xl mx-auto">
+          <Eyebrow>Our Work</Eyebrow>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.15]">
+            {heading || 'Work That Drives Results'}
           </h2>
-          <p className="text-[#BFC5D2] text-sm sm:text-base leading-relaxed">
-            Watch how {brandName} engineers predictable 5x-8x ROAS and scaled multi-million dollar breakthroughs for eCommerce brands.
+          <p className="mt-4 text-[15px] leading-relaxed text-body">
+            Real campaigns, real clients. Watch a full case study walkthrough, then see what our clients say about
+            the results.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Featured Case Study Video Display */}
-        <div className="relative rounded-3xl overflow-hidden bg-[#0f1520] border-2 border-[#B7FF00]/40 shadow-[0_0_60px_rgba(183,255,0,0.25)] group mb-16">
-          {/* Top Status Bar */}
-          <div className="bg-black/80 px-6 py-3 border-b border-white/10 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-[#B7FF00] animate-pulse" />
-              <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
-                Featured Case Study Video Walkthrough
-              </span>
+        {/* Featured video case study */}
+        <Reveal className="mt-12" y={40}>
+          <div className="grid lg:grid-cols-12 overflow-hidden rounded-[28px] bg-forest">
+            <div className="lg:col-span-8 bg-black">
+              <video
+                src="/fr.mp4"
+                controls
+                controlsList="nodownload"
+                playsInline
+                preload="metadata"
+                className="w-full h-full max-h-[520px] object-contain bg-black"
+                aria-label="Featured case study video walkthrough"
+              >
+                Your browser does not support HTML5 video playback.
+              </video>
             </div>
-            <span className="text-[10px] px-2.5 py-1 rounded-full bg-[#B7FF00]/20 text-[#B7FF00] font-mono font-bold border border-[#B7FF00]/40">
-              {brandName} Proof
-            </span>
-          </div>
-
-          {/* Video Container */}
-          <div className="relative aspect-video w-full bg-black flex items-center justify-center overflow-hidden">
-            <video
-              src="/fr.mp4"
-              controls
-              controlsList="nodownload"
-              playsInline
-              preload="metadata"
-              className="w-full h-full object-contain rounded-b-3xl"
-            >
-              Your browser does not support HTML5 video playback.
-            </video>
-          </div>
-
-          {/* Bottom Callout Bar */}
-          <div className="p-6 sm:p-8 bg-black/90 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="text-sm font-bold text-white flex items-center gap-2 font-sans">
-                <Sparkles className="w-4 h-4 text-[#B7FF00]" />
-                Ready to replicate these scalable revenue results?
+            <div className="lg:col-span-4 flex flex-col justify-between gap-8 p-7 sm:p-9">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-forest-deep">
+                  <Play className="w-3 h-3 fill-current" /> Featured case study
+                </span>
+                <h3 className="mt-5 text-2xl font-semibold leading-snug !text-white">
+                  See how we build campaigns that scale profitably
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/70">
+                  A full walkthrough of our process — from strategy and creatives to ads and reporting.
+                </p>
               </div>
-              <p className="text-xs text-[#BFC5D2]">
-                Get a personalized 15-point growth audit for your eCommerce brand today.
-              </p>
+              <div>
+                <p className="text-sm font-medium text-white/80">Ready to replicate these results?</p>
+                <PillButton variant="lime" onClick={onOpenAudit} className="mt-3 w-full">
+                  Claim Your Free Growth Audit
+                </PillButton>
+              </div>
             </div>
-
-            <button
-              onClick={onOpenAudit}
-              className="px-6 py-3 rounded-full bg-[#B7FF00] text-black text-xs font-extrabold hover:bg-[#CFFF33] transition-all cursor-pointer flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(183,255,0,0.4)] shrink-0"
-            >
-              Claim Your Free Growth Audit
-              <ArrowUpRight className="w-4 h-4 text-black" />
-            </button>
           </div>
-        </div>
+        </Reveal>
 
-        {/* Dynamic Case Studies Grid */}
-        {caseStudies.length > 0 && (
-          <div className="space-y-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {caseStudies.map((study) => (
-                <div
-                  key={study.id}
-                  className="rounded-2xl overflow-hidden bg-[#0f1520]/80 border border-white/10 hover:border-[#B7FF00]/40 transition-all group flex flex-col justify-between"
-                >
-                  <div className="relative aspect-video w-full overflow-hidden bg-black">
-                    <img loading="lazy" decoding="async" src={study.image}
-                      alt={study.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+        {/* Wins grid */}
+        {wins.length > 0 && (
+          <div className="mt-6 grid md:grid-cols-2 gap-6">
+            {wins.map((w, i) => (
+              <Reveal key={w.id} delay={(i % 2) * 0.08}>
+                <article className="group h-full rounded-[26px] bg-mist p-3 transition-shadow duration-500 hover:shadow-[0_24px_50px_-30px_rgba(15,25,19,0.5)]">
+                  <button
+                    onClick={w.onOpen}
+                    className="block w-full h-60 sm:h-64 overflow-hidden rounded-[20px] bg-white cursor-pointer"
+                    aria-label={`View ${w.client}`}
+                  >
+                    <img
+                      src={w.image}
+                      alt={w.client}
+                      loading="lazy"
+                      className="photo-mono w-full h-full object-cover object-top group-hover:scale-[1.03]"
                     />
-                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-bold text-[#B7FF00]">
-                      {study.category}
+                  </button>
+                  <div className="flex items-end justify-between gap-4 p-4 pt-5">
+                    <div className="min-w-0">
+                      <span className="inline-block rounded-full bg-forest px-3 py-1 text-[11px] font-semibold text-lime">
+                        {w.tag}
+                      </span>
+                      <h3 className="mt-3 text-[17px] font-semibold leading-snug line-clamp-2">{w.title}</h3>
+                      <p className="mt-1 text-[13px] text-body">{w.client}</p>
                     </div>
-                    {study.videoUrl && onOpenVideoModal && (
-                      <button
-                        onClick={() => onOpenVideoModal(study.videoUrl!)}
-                        className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-[#B7FF00] text-black flex items-center justify-center shadow-lg hover:scale-110 transition-transform cursor-pointer"
-                        title="Watch case study video"
-                      >
-                        <Play className="w-5 h-5 fill-current ml-0.5" />
-                      </button>
-                    )}
+                    <button
+                      onClick={w.onOpen}
+                      className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-lime text-forest-deep transition-transform duration-500 group-hover:rotate-45 cursor-pointer"
+                      aria-label={`Open ${w.client}`}
+                    >
+                      <ArrowUpRight className="w-5 h-5" strokeWidth={2.5} />
+                    </button>
                   </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        )}
 
-                  <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono font-semibold text-gray-400">{study.client}</span>
-                        <span className="text-xs font-mono font-bold text-[#B7FF00] bg-[#B7FF00]/10 px-2.5 py-0.5 rounded-full border border-[#B7FF00]/20">
-                          {study.roas}
-                        </span>
-                      </div>
-                      <h4 className="text-lg font-bold text-white group-hover:text-[#B7FF00] transition-colors font-sans line-clamp-2">
-                        {study.title}
-                      </h4>
-                      <p className="text-xs text-gray-300 line-clamp-3">{study.description}</p>
-                    </div>
+        <Reveal className="mt-10 text-center">
+          <PillButton href="#testimonials" variant="dark">
+            Read All Client Reviews
+          </PillButton>
+        </Reveal>
+      </div>
 
-                    <div className="pt-4 border-t border-white/5 flex items-center justify-between">
-                      <div className="text-xs">
-                        <span className="text-gray-400 block text-[10px] uppercase font-mono">Growth Outcome:</span>
-                        <span className="font-extrabold text-white text-sm font-mono">{study.growthMetric}</span>
-                      </div>
-                      <button
-                        onClick={() => setSelectedCase(study)}
-                        className="text-xs font-bold text-[#B7FF00] hover:text-white flex items-center gap-1 cursor-pointer"
-                      >
-                        Details
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
+      {/* Client review screenshot */}
+      <Modal open={!!selectedReview} onClose={() => setSelectedReview(null)} maxWidth="max-w-lg" label="Client review">
+        {selectedReview && (
+          <div className="p-6 sm:p-8">
+            <span className="inline-block rounded-full bg-forest px-3 py-1 text-[11px] font-semibold text-lime">
+              {reviewMeta(selectedReview.id).tag}
+            </span>
+            <h3 className="mt-3 pr-10 text-xl font-bold">{selectedReview.company || selectedReview.name}</h3>
+            <p className="text-sm text-body">{selectedReview.metric}</p>
+            <img
+              src={reviewMeta(selectedReview.id).screenshot}
+              alt={`Review from ${selectedReview.name}`}
+              className="mt-5 w-full rounded-2xl border border-line"
+            />
+            <p className="mt-5 text-[15px] leading-relaxed text-ink">“{selectedReview.content}”</p>
+          </div>
+        )}
+      </Modal>
+
+      {/* Case study details (CMS-managed) */}
+      <Modal open={!!selectedCase} onClose={() => setSelectedCase(null)} label={selectedCase?.title}>
+        {selectedCase && (
+          <div>
+            <div className="relative h-56 overflow-hidden rounded-t-3xl">
+              <img src={selectedCase.image} alt="" className="photo-mono w-full h-full object-cover" />
+              {selectedCase.videoUrl && onOpenVideoModal && (
+                <button
+                  onClick={() => onOpenVideoModal(selectedCase.videoUrl!)}
+                  className="absolute inset-0 m-auto grid place-items-center w-16 h-16 rounded-full bg-lime text-forest-deep cursor-pointer"
+                  aria-label="Watch case study video"
+                >
+                  <Play className="w-6 h-6 fill-current ml-0.5" />
+                </button>
+              )}
+            </div>
+            <div className="p-6 sm:p-8">
+              <span className="inline-block rounded-full bg-forest px-3 py-1 text-[11px] font-semibold text-lime">
+                {selectedCase.category}
+              </span>
+              <h3 className="mt-3 text-2xl font-bold">{selectedCase.title}</h3>
+              <p className="mt-1 text-sm text-body">
+                Client: <strong className="text-ink">{selectedCase.client}</strong>
+                {selectedCase.roas && <> · ROAS: <strong className="text-forest">{selectedCase.roas}</strong></>}
+              </p>
+              <div className="mt-6 grid sm:grid-cols-2 gap-4">
+                <div className="rounded-2xl bg-mist p-4">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-forest">The Challenge</h4>
+                  <p className="mt-2 text-[13px] leading-relaxed">{selectedCase.challenge}</p>
                 </div>
-              ))}
+                <div className="rounded-2xl bg-mist p-4">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-forest">The Solution</h4>
+                  <p className="mt-2 text-[13px] leading-relaxed">{selectedCase.solution}</p>
+                </div>
+              </div>
+              {selectedCase.results?.length > 0 && (
+                <ul className="mt-5 space-y-2">
+                  {selectedCase.results.map((r) => (
+                    <li key={r} className="flex items-start gap-2.5 text-[13px] text-ink">
+                      <Check className="w-4 h-4 mt-0.5 shrink-0 text-forest" strokeWidth={3} /> {r}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+                {selectedCase.growthMetric && (
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wider text-body">Growth metric</div>
+                    <div className="text-lg font-bold text-forest">{selectedCase.growthMetric}</div>
+                  </div>
+                )}
+                <PillButton
+                  onClick={() => {
+                    setSelectedCase(null);
+                    onOpenAudit();
+                  }}
+                >
+                  Book Growth Audit
+                </PillButton>
+              </div>
             </div>
           </div>
         )}
-      </div>
-
-      {/* Case Study Detail Modal */}
-      {selectedCase && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-          <div className="relative w-full max-w-2xl p-6 sm:p-8 rounded-3xl bg-[#0f1520] border-2 border-[#B7FF00]/40 max-h-[90vh] overflow-y-auto">
-            <button
-              onClick={() => setSelectedCase(null)}
-              className="absolute top-6 right-6 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white cursor-pointer"
-            >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-
-            <div className="mb-6">
-              <span className="px-3 py-1 rounded-full bg-[#B7FF00]/20 text-[#B7FF00] border border-[#B7FF00]/30 text-xs font-mono font-bold">
-                {selectedCase.category}
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-2 font-display tracking-tight">
-                {selectedCase.title}
-              </h3>
-              <p className="text-sm text-gray-400 mt-1">Client: <strong>{selectedCase.client}</strong> • ROAS: <strong className="text-[#B7FF00]">{selectedCase.roas}</strong></p>
-            </div>
-
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                  <h4 className="text-xs font-bold uppercase text-[#B7FF00] mb-1 font-mono">The Challenge</h4>
-                  <p className="text-xs text-gray-200 leading-relaxed">{selectedCase.challenge}</p>
-                </div>
-                <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                  <h4 className="text-xs font-bold uppercase text-[#B7FF00] mb-1 font-mono">The Solution</h4>
-                  <p className="text-xs text-gray-200 leading-relaxed">{selectedCase.solution}</p>
-                </div>
-              </div>
-
-              <div className="space-y-3 p-5 rounded-2xl bg-[#B7FF00]/5 border border-[#B7FF00]/20">
-                <h4 className="text-xs font-bold uppercase text-white tracking-wider font-mono">Verified Results achieved:</h4>
-                <div className="space-y-2">
-                  {selectedCase.results.map((res, index) => (
-                    <div key={index} className="flex items-start gap-2 text-xs text-gray-100">
-                      <CheckCircle2 className="w-4 h-4 text-[#B7FF00] shrink-0 mt-0.5" />
-                      <span>{res}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex justify-between items-center pt-6 mt-6 border-t border-white/10">
-              <div>
-                <span className="text-[10px] text-gray-400 block uppercase font-mono">Growth Metric:</span>
-                <span className="text-lg font-black text-[#B7FF00] font-mono">{selectedCase.growthMetric}</span>
-              </div>
-              <div className="flex gap-3">
-                <button
-                  onClick={() => { setSelectedCase(null); onOpenAudit(); }}
-                  className="px-5 py-2.5 rounded-full bg-[#B7FF00] text-black text-xs font-extrabold hover:bg-[#CFFF33] cursor-pointer"
-                >
-                  Book Growth Audit
-                </button>
-                <button
-                  onClick={() => setSelectedCase(null)}
-                  className="px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-xs text-white hover:bg-white/10 cursor-pointer"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      </Modal>
     </section>
   );
 };
-
