@@ -35,6 +35,7 @@ export default function App() {
 
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [prefilledPackage, setPrefilledPackage] = useState<string | undefined>(undefined);
+  const [isContactOpen, setIsContactOpen] = useState(false);
   const [activeVideoUrl, setActiveVideoUrl] = useState<string | null>(null);
 
   let isAdminLoggedIn = false;
@@ -53,6 +54,8 @@ export default function App() {
     if (window.location.hash === '#admin' || window.location.pathname === '/admin' || params.get('admin') === 'true') {
       setIsAdminOpen(true);
     }
+    // Shared links ending in #contact open the contact popup directly.
+    if (window.location.hash === '#contact') setIsContactOpen(true);
   }, []);
 
   const fetchSiteData = async () => {
@@ -82,10 +85,12 @@ export default function App() {
     }
   };
 
+  // The contact form lives in a popup and only opens when a visitor asks for it.
   const scrollToContact = useCallback((pkg?: string) => {
     if (typeof pkg === 'string' && pkg) setPrefilledPackage(pkg);
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    setIsContactOpen(true);
   }, []);
+  const closeContact = useCallback(() => setIsContactOpen(false), []);
 
   // Hooks are declared unconditionally at the top level (see git history: conditional
   // useCallback inside JSX previously crashed the app with React error #310).
@@ -133,15 +138,6 @@ export default function App() {
             <Pricing packages={pricing} onSelectPackage={scrollToContact} heading={settings.pricingHeading} />
           </Suspense>
 
-          <Suspense fallback={<SectionFallback />}>
-            <Contact
-              prefilledPackage={prefilledPackage}
-              onLeadSubmitted={noop}
-              settings={settings}
-              packages={pricing}
-              contactPhone={settings.contactPhone}
-            />
-          </Suspense>
         </main>
 
         <WhatsAppButton phone={settings.contactPhone || undefined} />
@@ -161,6 +157,19 @@ export default function App() {
             </Suspense>
           </ErrorBoundary>
         )}
+
+        <Modal open={isContactOpen} onClose={closeContact} maxWidth="max-w-6xl" label="Contact Smart Move">
+          <Suspense fallback={<div className="h-96" />}>
+            <Contact
+              prefilledPackage={prefilledPackage}
+              onLeadSubmitted={noop}
+              settings={settings}
+              packages={pricing}
+              contactPhone={settings.contactPhone}
+              inModal
+            />
+          </Suspense>
+        </Modal>
 
         <Modal open={!!activeVideoUrl} onClose={closeVideoModal} maxWidth="max-w-4xl" label="Case study video">
           {activeVideoUrl && (

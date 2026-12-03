@@ -3,6 +3,10 @@ import { ArrowUpRight, Check, Play, Star } from 'lucide-react';
 import { SiteSettings, CaseStudy, Testimonial } from '../types';
 import { Eyebrow, Modal, PillButton, Reveal } from './ui';
 import { reviewMeta } from '../data/reviews';
+import { TiltedGridHero } from '@/components/ui/tilted-grid-hero';
+
+// Square, padded version of each review screenshot (public/reviews) so the curved band never crops text.
+const reviewCard = (src: string) => src.replace(/^\/(\d+)\.jpeg$/, '/reviews/review-$1.jpg');
 
 interface PortfolioProps {
   caseStudies: CaseStudy[];
@@ -136,48 +140,34 @@ export const Portfolio: React.FC<PortfolioProps> = ({
               <Eyebrow>Client Reviews</Eyebrow>
               <h3 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.15]">What Our Clients Say</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-body">
-                Real reviews from real clients — tap any review to read it in full.
+                Real reviews from real clients — tap a name below to read the full review.
               </p>
             </Reveal>
-            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-              {reviews.map((t, i) => {
-                const m = reviewMeta(t.id);
-                return (
-                  <Reveal key={t.id} delay={(i % 4) * 0.06} className="h-full">
-                    <button
-                      onClick={() => setSelectedReview(t)}
-                      className="group h-full w-full flex flex-col text-left rounded-[24px] bg-white ring-1 ring-line p-3 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(15,25,19,0.45)] cursor-pointer"
-                      aria-label={`Read review from ${t.name}`}
-                    >
-                      <div className="grid place-items-center h-72 rounded-[18px] bg-mist p-3 overflow-hidden">
-                        <img
-                          src={m.screenshot}
-                          alt={`Review from ${t.name}`}
-                          loading="lazy"
-                          className="max-h-full max-w-full object-contain rounded-lg shadow-sm transition-transform duration-700 group-hover:scale-[1.03]"
-                        />
-                      </div>
-                      <div className="flex-1 flex flex-col p-3 pt-4">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex gap-0.5" aria-label={`${t.rating || 5} out of 5 stars`}>
-                            {Array.from({ length: t.rating || 5 }).map((_, s) => (
-                              <Star key={s} className="w-3.5 h-3.5 text-forest fill-lime" />
-                            ))}
-                          </div>
-                          <span className="text-[11px] text-body truncate">{t.metric}</span>
-                        </div>
-                        <h4 className="mt-2.5 text-[15px] font-semibold leading-snug">{t.name}</h4>
-                        <p className="text-[12.5px] text-body truncate">
-                          {t.company && t.company !== t.name ? t.company : t.role}
-                        </p>
-                        <span className="mt-3 self-start rounded-full bg-sage px-3 py-1 text-[11px] font-semibold text-forest">
-                          {m.tag}
-                        </span>
-                      </div>
-                    </button>
-                  </Reveal>
-                );
-              })}
+            {/* Curved, endlessly scrolling band of the real review screenshots */}
+            <TiltedGridHero
+              images={reviews.map((t) => ({ src: reviewCard(reviewMeta(t.id).screenshot), alt: `Review from ${t.name}` }))}
+              aspectRatio={1}
+              tileHeight={62}
+              axis={50}
+              curve={60}
+              gap={5}
+              speed={4.5}
+              fade={8}
+              className="mt-6 sm:mt-8 h-[300px] sm:h-[520px] lg:h-[580px] w-full"
+            />
+
+            {/* Accessible list: tap a client to read their full review */}
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              {reviews.map((t) => (
+                <button
+                  key={t.id}
+                  onClick={() => setSelectedReview(t)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-medium text-ink ring-1 ring-line transition-colors hover:bg-lime hover:ring-lime cursor-pointer"
+                >
+                  <Star className="w-3.5 h-3.5 text-forest fill-lime" />
+                  {t.name}
+                </button>
+              ))}
             </div>
           </div>
         )}

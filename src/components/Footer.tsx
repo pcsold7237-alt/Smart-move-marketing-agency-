@@ -75,7 +75,8 @@ export const Footer: React.FC<FooterProps> = ({ settings, services = [], onOpenA
 
   const go = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
-    scrollToId(id);
+    if (id === 'contact') onOpenAudit();
+    else scrollToId(id);
   };
 
   const socials = [

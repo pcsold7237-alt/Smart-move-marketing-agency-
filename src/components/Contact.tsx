@@ -10,6 +10,8 @@ interface ContactProps {
   contactPhone?: string;
   settings?: SiteSettings;
   packages?: PricingPackage[];
+  /** Rendered inside the contact popup: drop section spacing. */
+  inModal?: boolean;
 }
 
 const budgetOptions = ['< $5k/mo', '$5k - $10k', '$10k - $25k', '$25k - $50k', '$50k+/mo'];
@@ -26,7 +28,7 @@ const stepsMeta = ['Business details', 'Budget & goals', 'Review & confirm'];
 const inputCls =
   'w-full rounded-2xl border border-line bg-white px-4 py-3.5 text-[14px] text-ink placeholder:text-body/60 outline-none transition-colors focus:border-forest focus:ring-2 focus:ring-lime/60';
 
-export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmitted, contactPhone, settings, packages = [] }) => {
+export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmitted, contactPhone, settings, packages = [], inModal }) => {
   const phone = contactPhone || settings?.contactPhone || '+92 320 2479323';
   const defaultPackage = packages.find((p) => p.popular)?.name || packages[0]?.name || 'Growth Scale';
 
@@ -113,8 +115,8 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
   const wa = phone.replace(/[^\d]/g, '');
 
   return (
-    <section id="contact" className="relative bg-white py-16 sm:py-20 lg:py-24">
-      <div className="site-container grid lg:grid-cols-12 gap-6">
+    <section id="contact" className={inModal ? 'relative bg-white p-3 sm:p-4' : 'relative bg-white py-16 sm:py-20 lg:py-24'}>
+      <div className={inModal ? 'grid lg:grid-cols-12 gap-4' : 'site-container grid lg:grid-cols-12 gap-6'}>
         {/* Info panel */}
         <Reveal className="lg:col-span-5" y={40}>
           <div className="relative h-full overflow-hidden rounded-[28px] bg-sage ring-1 ring-sage-deep p-7 sm:p-10 text-ink">
@@ -176,7 +178,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
         <Reveal className="lg:col-span-7" delay={0.1} y={40}>
           <div className="h-full rounded-[28px] bg-mist ring-1 ring-line p-6 sm:p-10">
             {/* Progress */}
-            <ol className="flex items-center gap-2 sm:gap-3" aria-label="Form progress">
+            <ol className={`flex items-center gap-2 sm:gap-3 ${inModal ? 'pr-10' : ''}`} aria-label="Form progress">
               {stepsMeta.map((label, i) => {
                 const n = i + 1;
                 const done = step > n || !!successMsg;

@@ -48,7 +48,9 @@ export const Navbar: React.FC<NavbarProps> = ({ settings, onOpenAudit }) => {
   const go = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     setOpen(false);
-    scrollToId(id);
+    // Contact opens the form popup instead of scrolling.
+    if (id === 'contact') onOpenAudit();
+    else scrollToId(id);
   };
 
   const socials = [
