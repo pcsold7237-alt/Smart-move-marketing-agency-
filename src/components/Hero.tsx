@@ -45,7 +45,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onOpenAudit, reviewCount =
   });
 
   return (
-    <section id="hero" className="relative bg-mist pt-[72px] lg:pt-[116px] overflow-hidden">
+    <section id="hero" className="relative bg-mist pt-[72px] overflow-hidden">
       {/* Decorative dot clusters */}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">

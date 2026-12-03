@@ -9,7 +9,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Marquee, Modal } from './components/ui';
-import { ScrollProgressBar, CookieBanner } from './components/GlobalEnhancements';
+import { ScrollProgressBar, CookieBanner, WhatsAppButton } from './components/GlobalEnhancements';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { SiteSettings, ServiceItem, CaseStudy, Testimonial, TeamMember, PricingPackage, BlogPost, TrustedCompany, FAQItem } from './types';
 import { initialSiteSettings, initialServices, initialCaseStudies, initialTestimonials, initialTeam, initialPricing, initialBlogPosts, initialTrustedCompanies, initialFaqs } from './data/initialData';
@@ -23,7 +23,6 @@ const Pricing = lazy(() => import('./components/Pricing').then((m) => ({ default
 const Faqs = lazy(() => import('./components/Faqs').then((m) => ({ default: m.Faqs })));
 const Blog = lazy(() => import('./components/Blog').then((m) => ({ default: m.Blog })));
 const Contact = lazy(() => import('./components/Contact').then((m) => ({ default: m.Contact })));
-const AiStrategistChat = lazy(() => import('./components/AiStrategistChat').then((m) => ({ default: m.AiStrategistChat })));
 const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
 
@@ -178,9 +177,7 @@ export default function App() {
           </Suspense>
         </main>
 
-        <Suspense fallback={null}>
-          <AiStrategistChat onOpenAudit={openAudit} contactPhone={settings.contactPhone} />
-        </Suspense>
+        <WhatsAppButton phone={settings.contactPhone || undefined} />
 
         <Suspense fallback={<SectionFallback />}>
           <Footer settings={settings} services={services} onOpenAdmin={openAdmin} onOpenAudit={openAudit} />
