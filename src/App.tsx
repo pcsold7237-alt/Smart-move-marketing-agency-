@@ -8,7 +8,7 @@ import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
-import { Marquee, Modal } from './components/ui';
+import { Modal } from './components/ui';
 import { CookieBanner, WhatsAppButton } from './components/GlobalEnhancements';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { SiteSettings, ServiceItem, CaseStudy, Testimonial, TeamMember, PricingPackage, TrustedCompany, FAQItem } from './types';
@@ -115,8 +115,7 @@ export default function App() {
         <Navbar settings={settings} onOpenAdmin={openAdmin} isAdminLoggedIn={isAdminLoggedIn} onOpenAudit={scrollToContact} />
 
         <main id="main">
-          <Hero settings={settings} onOpenAudit={openAudit} onOpenVideoModal={openVideoModal} reviewCount={testimonials.length} />
-          <Marquee items={services.map((s) => s.title)} />
+          <Hero settings={settings} onOpenAudit={openAudit} onOpenVideoModal={openVideoModal} reviewCount={testimonials.length} marqueeItems={services.map((s) => s.title)} />
           <About settings={settings} onOpenAudit={openAudit} servicesCount={services.length} />
 
           <Suspense fallback={<SectionFallback />}>
