@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Phone, Mail, Twitter, Linkedin, Instagram, Youtube, ArrowUpRight } from 'lucide-react';
 import { SiteSettings } from '../types';
-import { BrandMark, PillButton, scrollToId } from './ui';
+import { BrandMark, scrollToId } from './ui';
+import { PearlButton } from '@/components/ui/pearl-button';
 
 interface NavbarProps {
   settings: SiteSettings;
@@ -16,7 +17,6 @@ const navLinks = [
   { name: 'About', id: 'about' },
   { name: 'Work', id: 'portfolio' },
   { name: 'Pricing', id: 'pricing' },
-  { name: 'Contact', id: 'contact' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ settings, onOpenAudit }) => {
@@ -101,9 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings, onOpenAudit }) => {
 
           <div className="flex items-center gap-2">
             <div className="hidden sm:block">
-              <PillButton onClick={() => onOpenAudit()} className="!py-2.5 !px-5 whitespace-nowrap">
-                Get A Quote
-              </PillButton>
+              <PearlButton label="Contact Us" className="pearl-nav whitespace-nowrap" onClick={() => onOpenAudit()} />
             </div>
             <button
               onClick={() => setOpen((v) => !v)}
@@ -144,15 +142,16 @@ export const Navbar: React.FC<NavbarProps> = ({ settings, onOpenAudit }) => {
                   <ArrowUpRight className="w-5 h-5 text-forest/50" />
                 </motion.a>
               ))}
-              <PillButton
-                onClick={() => {
-                  setOpen(false);
-                  onOpenAudit();
-                }}
-                className="mt-6 w-full !py-4"
-              >
-                Get A Free Quote
-              </PillButton>
+              <div className="mt-6">
+                <PearlButton
+                  label="Contact Us"
+                  className="pearl-nav w-full [&_.wrap_p]:justify-center"
+                  onClick={() => {
+                    setOpen(false);
+                    onOpenAudit();
+                  }}
+                />
+              </div>
               <div className="mt-6 space-y-3 text-sm text-body">
                 {settings.contactPhone && (
                   <a href={`tel:${tel}`} className="flex items-center gap-3"><Phone className="w-4 h-4 text-forest" />{settings.contactPhone}</a>
