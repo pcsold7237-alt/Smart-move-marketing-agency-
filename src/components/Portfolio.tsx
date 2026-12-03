@@ -3,7 +3,7 @@ import { ArrowUpRight, Check, Play, Star } from 'lucide-react';
 import { SiteSettings, CaseStudy, Testimonial } from '../types';
 import { Eyebrow, Modal, PillButton, Reveal } from './ui';
 import { reviewMeta } from '../data/reviews';
-import CardDeckCarousel from '@/components/ui/card-deck-carousel';
+import { CircularTestimonials } from '@/components/ui/circular-testimonials';
 
 // Square, padded version of each review screenshot (public/reviews) so the curved band never crops text.
 const reviewCard = (src: string) => src.replace(/^\/(\d+)\.jpeg$/, '/reviews/review-$1.jpg');
@@ -28,7 +28,6 @@ export const Portfolio: React.FC<PortfolioProps> = ({
 }) => {
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
   const [selectedReview, setSelectedReview] = useState<Testimonial | null>(null);
-  const [deckIndex, setDeckIndex] = useState(0);
 
   // CMS case studies (shown only when the admin has added some).
   const wins: Win[] = caseStudies.map((c) => ({
@@ -141,35 +140,29 @@ export const Portfolio: React.FC<PortfolioProps> = ({
               <Eyebrow>Client Reviews</Eyebrow>
               <h3 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.15]">What Our Clients Say</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-body">
-                Real reviews from real clients. Swipe the top card away to see the next one.
+                Real reviews from real clients — use the arrows to read each one.
               </p>
             </Reveal>
-            {/* Card deck of the real review screenshots (square, uncropped cards) */}
-            <CardDeckCarousel
-              slides={reviews.map((t) => ({
-                image: reviewCard(reviewMeta(t.id).screenshot),
-                title: t.name,
-                caption: t.metric,
-                alt: `Review from ${t.name}`,
-              }))}
-              height="clamp(700px, 100svh, 1000px)"
-              cardWidth="min(88vw, 620px)"
-              aspect="1 / 1"
-              scatter={7}
-              autoplay={5000}
-              background="transparent"
-              ink="#0f1913"
-              ariaLabel="Client reviews"
-              onChange={setDeckIndex}
-              className="mt-2"
-            />
-            <div className="-mt-4 text-center">
-              <button
-                onClick={() => reviews[deckIndex] && setSelectedReview(reviews[deckIndex])}
-                className="text-sm font-semibold text-forest underline underline-offset-4 decoration-forest/30 hover:decoration-forest cursor-pointer"
-              >
-                Read this review in full
-              </button>
+            {/* Circular testimonials: the real screenshot fills the frame, the full review text sits beside it */}
+            <div className="mt-6 flex justify-center">
+              <CircularTestimonials
+                testimonials={reviews.map((t) => ({
+                  quote: t.content,
+                  name: t.name,
+                  designation: [t.company && t.company !== t.name ? t.company : t.role, t.metric].filter(Boolean).join(' · '),
+                  src: reviewMeta(t.id).screenshot,
+                }))}
+                autoplay
+                colors={{
+                  name: '#0f1913',
+                  designation: '#4f8a2a',
+                  testimony: '#2b3530',
+                  arrowBackground: '#21432f',
+                  arrowForeground: '#bdf515',
+                  arrowHoverBackground: '#4f8a2a',
+                }}
+                fontSizes={{ name: '28px', designation: '15px', quote: '18px' }}
+              />
             </div>
           </div>
         )}
