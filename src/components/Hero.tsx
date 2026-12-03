@@ -101,7 +101,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onOpenAudit, reviewCount =
 
           {/* Photo collage */}
           <div className="lg:col-span-6 xl:col-span-6">
-            <div className="relative mx-auto w-full max-w-[560px] aspect-[1/0.92]">
+            <div className="relative mx-auto w-full max-w-[660px] aspect-[1/0.92]">
               {/* Tall right image with angled corner */}
               <motion.div
                 className="absolute right-0 top-0 w-[54%] h-[100%] overflow-hidden rounded-[28px] [clip-path:polygon(18%_0,100%_0,100%_100%,0_100%,0_14%)] group"
