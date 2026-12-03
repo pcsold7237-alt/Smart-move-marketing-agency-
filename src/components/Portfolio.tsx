@@ -52,7 +52,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({
           });
 
   return (
-    <section id="portfolio" className="relative bg-white py-20 sm:py-28">
+    <section id="portfolio" className="relative bg-mist py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center max-w-2xl mx-auto">
           <Eyebrow>Our Work</Eyebrow>
@@ -67,7 +67,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({
 
         {/* Featured video case study */}
         <Reveal className="mt-12" y={40}>
-          <div className="grid lg:grid-cols-12 overflow-hidden rounded-[28px] bg-forest">
+          <div className="grid lg:grid-cols-12 overflow-hidden rounded-[28px] bg-white ring-1 ring-line">
             <div className="lg:col-span-8 bg-black">
               <video
                 src="/fr.mp4"
@@ -86,16 +86,16 @@ export const Portfolio: React.FC<PortfolioProps> = ({
                 <span className="inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-forest-deep">
                   <Play className="w-3 h-3 fill-current" /> Featured case study
                 </span>
-                <h3 className="mt-5 text-2xl font-semibold leading-snug !text-white">
+                <h3 className="mt-5 text-2xl font-semibold leading-snug">
                   See how we build campaigns that scale profitably
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/70">
+                <p className="mt-3 text-sm leading-relaxed text-body">
                   A full walkthrough of our process — from strategy and creatives to ads and reporting.
                 </p>
               </div>
               <div>
-                <p className="text-sm font-medium text-white/80">Ready to replicate these results?</p>
-                <PillButton variant="lime" onClick={onOpenAudit} className="mt-3 w-full">
+                <p className="text-sm font-medium text-ink">Ready to replicate these results?</p>
+                <PillButton variant="dark" onClick={onOpenAudit} className="mt-3 w-full">
                   Claim Your Free Growth Audit
                 </PillButton>
               </div>
@@ -108,7 +108,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({
           <div className="mt-6 grid md:grid-cols-2 gap-6">
             {wins.map((w, i) => (
               <Reveal key={w.id} delay={(i % 2) * 0.08}>
-                <article className="group h-full rounded-[26px] bg-mist p-3 transition-shadow duration-500 hover:shadow-[0_24px_50px_-30px_rgba(15,25,19,0.5)]">
+                <article className="group h-full rounded-[26px] bg-white ring-1 ring-line p-3 transition-shadow duration-500 hover:shadow-[0_24px_50px_-30px_rgba(15,25,19,0.5)]">
                   <button
                     onClick={w.onOpen}
                     className="block w-full h-60 sm:h-64 overflow-hidden rounded-[20px] bg-white cursor-pointer"
@@ -118,12 +118,12 @@ export const Portfolio: React.FC<PortfolioProps> = ({
                       src={w.image}
                       alt={w.client}
                       loading="lazy"
-                      className="photo-mono w-full h-full object-cover object-top group-hover:scale-[1.03]"
+                      className="w-full h-full object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </button>
                   <div className="flex items-end justify-between gap-4 p-4 pt-5">
                     <div className="min-w-0">
-                      <span className="inline-block rounded-full bg-forest px-3 py-1 text-[11px] font-semibold text-lime">
+                      <span className="inline-block rounded-full bg-sage px-3 py-1 text-[11px] font-semibold text-forest">
                         {w.tag}
                       </span>
                       <h3 className="mt-3 text-[17px] font-semibold leading-snug line-clamp-2">{w.title}</h3>
@@ -154,7 +154,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({
       <Modal open={!!selectedReview} onClose={() => setSelectedReview(null)} maxWidth="max-w-lg" label="Client review">
         {selectedReview && (
           <div className="p-6 sm:p-8">
-            <span className="inline-block rounded-full bg-forest px-3 py-1 text-[11px] font-semibold text-lime">
+            <span className="inline-block rounded-full bg-sage px-3 py-1 text-[11px] font-semibold text-forest">
               {reviewMeta(selectedReview.id).tag}
             </span>
             <h3 className="mt-3 pr-10 text-xl font-bold">{selectedReview.company || selectedReview.name}</h3>
@@ -186,7 +186,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({
               )}
             </div>
             <div className="p-6 sm:p-8">
-              <span className="inline-block rounded-full bg-forest px-3 py-1 text-[11px] font-semibold text-lime">
+              <span className="inline-block rounded-full bg-sage px-3 py-1 text-[11px] font-semibold text-forest">
                 {selectedCase.category}
               </span>
               <h3 className="mt-3 text-2xl font-bold">{selectedCase.title}</h3>

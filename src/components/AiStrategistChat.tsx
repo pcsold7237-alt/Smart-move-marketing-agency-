@@ -142,22 +142,22 @@ export const AiStrategistChat: React.FC<AiChatProps> = ({ onOpenAudit, contactPh
             exit={{ opacity: 0, y: 30, scale: 0.97 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="flex items-center justify-between bg-forest px-4 py-3.5">
+            <div className="flex items-center justify-between bg-sage border-b border-sage-deep px-4 py-3.5">
               <div className="flex items-center gap-3">
                 <span className="grid place-items-center w-10 h-10 rounded-full bg-lime text-forest-deep">
                   <Bot className="w-5 h-5" />
                 </span>
                 <div>
-                  <div className="text-[15px] font-semibold text-white">AURA · AI Strategist</div>
-                  <div className="flex items-center gap-1.5 text-[11px] text-lime">
-                    <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" /> Online now
+                  <div className="text-[15px] font-semibold text-ink">AURA · AI Strategist</div>
+                  <div className="flex items-center gap-1.5 text-[11px] text-leaf">
+                    <span className="w-1.5 h-1.5 rounded-full bg-leaf animate-pulse" /> Online now
                   </div>
                 </div>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
                 aria-label="Close chat"
-                className="grid place-items-center w-9 h-9 rounded-full text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
+                className="grid place-items-center w-9 h-9 rounded-full text-body hover:bg-white hover:text-ink cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

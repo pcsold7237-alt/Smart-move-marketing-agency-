@@ -27,15 +27,6 @@ const AiStrategistChat = lazy(() => import('./components/AiStrategistChat').then
 const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
 
-const capabilityTicker = [
-  'Digital Marketing',
-  'Graphics Design',
-  'Web Design & Development',
-  '360° Marketing Solutions',
-  'Logo & Branding',
-  'Performance Paid Ads',
-];
-
 const SectionFallback = () => <div className="h-40" aria-hidden="true" />;
 
 export default function App() {
@@ -144,8 +135,6 @@ export default function App() {
           <Suspense fallback={<SectionFallback />}>
             <ProcessTimeline onOpenAudit={openAudit} />
           </Suspense>
-
-          <Marquee items={capabilityTicker} reverse />
 
           <Suspense fallback={<SectionFallback />}>
             <Portfolio

@@ -25,7 +25,7 @@ export const Blog: React.FC<BlogProps> = ({ posts, heading }) => {
   if (published.length === 0) return null;
 
   return (
-    <section id="blog" className="relative bg-mist py-20 sm:py-28">
+    <section id="blog" className="relative bg-white py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <Reveal className="max-w-xl">
@@ -42,7 +42,7 @@ export const Blog: React.FC<BlogProps> = ({ posts, heading }) => {
                   onClick={() => setActive(c)}
                   aria-pressed={active === c}
                   className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
-                    active === c ? 'bg-forest text-lime' : 'bg-white text-body hover:text-ink'
+                    active === c ? 'bg-forest text-lime' : 'bg-mist ring-1 ring-line text-body hover:text-ink'
                   }`}
                 >
                   {c}
@@ -55,7 +55,7 @@ export const Blog: React.FC<BlogProps> = ({ posts, heading }) => {
         <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {shown.map((post, i) => (
             <Reveal key={post.id} delay={(i % 3) * 0.08} className="h-full">
-              <article className="group h-full flex flex-col rounded-[26px] bg-white p-3">
+              <article className="group h-full flex flex-col rounded-[26px] bg-mist ring-1 ring-line p-3 transition-shadow duration-500 hover:shadow-[0_24px_50px_-32px_rgba(15,25,19,0.35)]">
                 <button
                   onClick={() => setReading(post)}
                   className="relative block h-56 overflow-hidden rounded-[20px] cursor-pointer"
@@ -84,7 +84,7 @@ export const Blog: React.FC<BlogProps> = ({ posts, heading }) => {
                     className="mt-5 inline-flex items-center gap-2 self-start text-[13px] font-semibold text-forest cursor-pointer"
                   >
                     Read Article
-                    <span className="grid place-items-center w-8 h-8 rounded-full bg-forest text-lime transition-transform duration-500 group-hover:rotate-45">
+                    <span className="grid place-items-center w-8 h-8 rounded-full bg-lime text-forest-deep transition-transform duration-500 group-hover:rotate-45">
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </button>

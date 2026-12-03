@@ -12,9 +12,12 @@
   --color-lime: #bdf515;
   --color-lime-soft: #e6fba3;
   --color-ink: #0f1913;
-  --color-body: #5d6862;
-  --color-mist: #f4f4f2;
-  --color-line: #e3e6e1;
+  --color-body: #56625b;
+  --color-mist: #f5f8f3;
+  --color-sage: #ecf3e7;
+  --color-sage-deep: #dde9d5;
+  --color-leaf: #4f8a2a;
+  --color-line: #e3e9df;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;

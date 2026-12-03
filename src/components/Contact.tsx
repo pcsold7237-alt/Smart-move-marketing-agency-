@@ -113,57 +113,56 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
   const wa = phone.replace(/[^\d]/g, '');
 
   return (
-    <section id="contact" className="relative bg-white py-20 sm:py-28">
+    <section id="contact" className="relative bg-mist py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-6">
         {/* Info panel */}
         <Reveal className="lg:col-span-5" y={40}>
-          <div className="relative h-full overflow-hidden rounded-[28px] bg-forest p-7 sm:p-10 text-white">
-            <div className="hatch-strip absolute inset-x-0 top-0 h-6" aria-hidden="true" />
-            <Sparkle className="absolute right-8 top-14 w-8 h-8 text-lime animate-twinkle" />
-            <div className="relative pt-4">
-              <Eyebrow dark>Contact Us</Eyebrow>
-              <h2 className="mt-4 text-3xl sm:text-4xl font-bold leading-[1.15] !text-white">
+          <div className="relative h-full overflow-hidden rounded-[28px] bg-sage ring-1 ring-sage-deep p-7 sm:p-10 text-ink">
+            <Sparkle className="absolute right-8 top-10 w-8 h-8 text-lime animate-twinkle" />
+            <div className="relative">
+              <Eyebrow>Contact Us</Eyebrow>
+              <h2 className="mt-4 text-3xl sm:text-4xl font-bold leading-[1.15]">
                 {settings?.contactHeading || 'Book Your Free Growth Audit'}
               </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-white/70">
+              <p className="mt-4 text-[15px] leading-relaxed text-body">
                 No obligation. We review your ad funnels, landing page UX and competitors — and reply within 24 hours.
               </p>
 
               <ul className="mt-9 space-y-5">
                 <li>
                   <a href={`tel:${tel}`} className="group flex items-center gap-4">
-                    <span className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-lime text-forest-deep"><Phone className="w-5 h-5" /></span>
+                    <span className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-white text-forest ring-1 ring-sage-deep"><Phone className="w-5 h-5" /></span>
                     <span>
-                      <span className="block text-[12px] text-white/60">Call us</span>
-                      <span className="font-semibold group-hover:text-lime transition-colors">{phone}</span>
+                      <span className="block text-[12px] text-body">Call us</span>
+                      <span className="font-semibold group-hover:text-leaf transition-colors">{phone}</span>
                     </span>
                   </a>
                 </li>
                 <li>
                   <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4">
-                    <span className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-lime text-forest-deep"><MessageCircle className="w-5 h-5" /></span>
+                    <span className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-white text-forest ring-1 ring-sage-deep"><MessageCircle className="w-5 h-5" /></span>
                     <span>
-                      <span className="block text-[12px] text-white/60">WhatsApp</span>
-                      <span className="font-semibold group-hover:text-lime transition-colors">Chat with our team</span>
+                      <span className="block text-[12px] text-body">WhatsApp</span>
+                      <span className="font-semibold group-hover:text-leaf transition-colors">Chat with our team</span>
                     </span>
                   </a>
                 </li>
                 {settings?.contactEmail && (
                   <li>
                     <a href={`mailto:${settings.contactEmail}`} className="group flex items-center gap-4">
-                      <span className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-lime text-forest-deep"><Mail className="w-5 h-5" /></span>
+                      <span className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-white text-forest ring-1 ring-sage-deep"><Mail className="w-5 h-5" /></span>
                       <span className="min-w-0">
-                        <span className="block text-[12px] text-white/60">Email</span>
-                        <span className="block truncate font-semibold group-hover:text-lime transition-colors">{settings.contactEmail}</span>
+                        <span className="block text-[12px] text-body">Email</span>
+                        <span className="block truncate font-semibold group-hover:text-leaf transition-colors">{settings.contactEmail}</span>
                       </span>
                     </a>
                   </li>
                 )}
                 {settings?.officeAddress && (
                   <li className="flex items-center gap-4">
-                    <span className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-lime text-forest-deep"><MapPin className="w-5 h-5" /></span>
+                    <span className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-white text-forest ring-1 ring-sage-deep"><MapPin className="w-5 h-5" /></span>
                     <span>
-                      <span className="block text-[12px] text-white/60">Office</span>
+                      <span className="block text-[12px] text-body">Office</span>
                       <span className="font-semibold">{settings.officeAddress}</span>
                     </span>
                   </li>
@@ -175,7 +174,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
 
         {/* Form */}
         <Reveal className="lg:col-span-7" delay={0.1} y={40}>
-          <div className="h-full rounded-[28px] bg-mist p-6 sm:p-10">
+          <div className="h-full rounded-[28px] bg-white ring-1 ring-line p-6 sm:p-10">
             {/* Progress */}
             <ol className="flex items-center gap-2 sm:gap-3" aria-label="Form progress">
               {stepsMeta.map((label, i) => {
@@ -186,7 +185,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
                   <li key={label} className="flex items-center gap-2 sm:gap-3 flex-1 last:flex-none">
                     <span
                       className={`grid place-items-center w-9 h-9 shrink-0 rounded-full text-[13px] font-bold transition-colors ${
-                        done ? 'bg-forest text-lime' : current ? 'bg-lime text-forest-deep' : 'bg-white text-body'
+                        done ? 'bg-forest text-lime' : current ? 'bg-lime text-forest-deep' : 'bg-mist text-body ring-1 ring-line'
                       }`}
                       aria-current={current ? 'step' : undefined}
                     >
@@ -274,7 +273,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
                                 onClick={() => set({ budget: b })}
                                 aria-pressed={formData.budget === b}
                                 className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
-                                  formData.budget === b ? 'bg-forest text-lime' : 'bg-white text-body hover:text-ink'
+                                  formData.budget === b ? 'bg-forest text-lime' : 'bg-mist ring-1 ring-line text-body hover:text-ink'
                                 }`}
                               >
                                 {b}
@@ -306,7 +305,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
                                   onClick={() => toggleGoal(g)}
                                   aria-pressed={on}
                                   className={`flex items-center justify-between gap-2 rounded-2xl px-4 py-3 text-left text-[13px] font-medium transition-colors cursor-pointer ${
-                                    on ? 'bg-forest text-white' : 'bg-white text-body hover:text-ink'
+                                    on ? 'bg-forest text-white' : 'bg-mist ring-1 ring-line text-body hover:text-ink'
                                   }`}
                                 >
                                   {g}
@@ -334,7 +333,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
                     {step === 3 && (
                       <div>
                         <h3 className="text-xl font-bold">Review & confirm</h3>
-                        <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 rounded-2xl bg-white p-5 sm:p-6 text-[13px]">
+                        <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 rounded-2xl bg-mist p-5 sm:p-6 text-[13px]">
                           {[
                             ['Name', formData.name],
                             ['Email', formData.email],
@@ -354,7 +353,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
                             <dd className="mt-2 flex flex-wrap gap-1.5">
                               {formData.goals.length ? (
                                 formData.goals.map((g) => (
-                                  <span key={g} className="rounded-full bg-mist px-3 py-1 text-[12px] font-medium text-forest">{g}</span>
+                                  <span key={g} className="rounded-full bg-white ring-1 ring-line px-3 py-1 text-[12px] font-medium text-forest">{g}</span>
                                 ))
                               ) : (
                                 <span className="text-ink">None selected</span>

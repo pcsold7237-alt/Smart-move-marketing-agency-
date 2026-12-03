@@ -21,20 +21,21 @@ export const Services: React.FC<ServicesProps> = ({ services, onSelectServiceFor
   const visible = showAll ? services : services.slice(0, INITIAL_COUNT);
 
   return (
-    <section id="services" className="relative bg-forest overflow-hidden">
-      <div className="hatch-strip h-7 border-b border-white/5" aria-hidden="true" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+    <section id="services" className="relative bg-mist overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <Reveal className="max-w-xl">
-            <Eyebrow dark>Our Services</Eyebrow>
-            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.15] !text-white">
+            <Eyebrow>Our Services</Eyebrow>
+            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.15]">
               {heading || 'Boost Your Brand With Our Expertise'}
             </h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-body">
+              Everything you need to grow online — pick one service or combine them into a complete growth system.
+            </p>
           </Reveal>
           {services.length > INITIAL_COUNT && (
             <Reveal>
-              <PillButton variant="white" onClick={() => setShowAll((v) => !v)}>
+              <PillButton variant="outline" onClick={() => setShowAll((v) => !v)}>
                 {showAll ? 'Show Fewer Services' : 'View All Services'}
               </PillButton>
             </Reveal>
@@ -56,8 +57,10 @@ export const Services: React.FC<ServicesProps> = ({ services, onSelectServiceFor
                   transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.08 }}
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
-                  className={`group relative flex flex-col rounded-[26px] p-3 transition-colors duration-500 ${
-                    isActive ? 'bg-lime' : 'bg-forest-card'
+                  className={`group relative flex flex-col rounded-[26px] p-3 transition-all duration-500 ${
+                    isActive
+                      ? 'bg-lime shadow-[0_24px_50px_-30px_rgba(79,138,42,0.7)]'
+                      : 'bg-white ring-1 ring-line hover:shadow-[0_24px_50px_-32px_rgba(15,25,19,0.35)]'
                   }`}
                 >
                   <div className="relative h-52 overflow-hidden rounded-[20px]">
@@ -72,35 +75,21 @@ export const Services: React.FC<ServicesProps> = ({ services, onSelectServiceFor
                     </span>
                   </div>
 
-                  <div
-                    className={`mt-3 flex-1 rounded-[20px] border p-5 transition-colors duration-500 ${
-                      isActive ? 'border-forest/15' : 'border-forest-line'
-                    }`}
-                  >
-                    <p className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${isActive ? 'text-forest/70' : 'text-lime/80'}`}>
+                  <div className="mt-1 flex-1 flex flex-col p-4 pt-4">
+                    <p className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${isActive ? 'text-forest/70' : 'text-leaf'}`}>
                       {s.tagline}
                     </p>
-                    <h3 className={`mt-1.5 text-lg font-semibold ${isActive ? '!text-forest-deep' : '!text-white'}`}>{s.title}</h3>
-
-                    {/* Expanding description */}
-                    <div
-                      className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
-                        isActive ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                      }`}
-                    >
-                      <div className="overflow-hidden">
-                        <p className="pt-2.5 text-[13px] leading-relaxed text-forest-deep/75">{s.shortDesc}</p>
-                      </div>
-                    </div>
+                    <h3 className="mt-1.5 text-lg font-semibold">{s.title}</h3>
+                    <p className={`mt-2 flex-1 text-[13.5px] leading-relaxed line-clamp-3 ${isActive ? 'text-forest-deep/80' : 'text-body'}`}>
+                      {s.shortDesc}
+                    </p>
 
                     <button
                       onClick={() => setSelected(s)}
-                      className={`mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
-                        isActive ? 'text-forest-deep' : 'text-white/80 hover:text-lime'
-                      }`}
+                      className="mt-4 self-start inline-flex items-center gap-1.5 text-[13px] font-semibold text-forest transition-colors cursor-pointer"
                       aria-label={`Learn more about ${s.title}`}
                     >
-                      Learn more <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      View details <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </button>
                   </div>
                 </motion.article>

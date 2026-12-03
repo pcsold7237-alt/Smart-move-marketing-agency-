@@ -54,7 +54,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ testimonials, headin
   }, [paused, testimonials.length]);
 
   return (
-    <section id="testimonials" className="relative bg-mist py-20 sm:py-28 overflow-hidden">
+    <section id="testimonials" className="relative bg-white py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <Reveal className="max-w-xl">
@@ -104,7 +104,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ testimonials, headin
                 delay={Math.min(i, 3) * 0.08}
                 className="snap-start shrink-0 w-[86%] sm:w-[420px]"
               >
-                <article data-card className="h-full flex flex-col rounded-[26px] bg-white p-7 sm:p-8">
+                <article data-card className="h-full flex flex-col rounded-[26px] bg-mist ring-1 ring-line p-7 sm:p-8">
                   <div className="flex items-center justify-between">
                     <span className="grid place-items-center w-12 h-12 rounded-full bg-lime text-forest-deep">
                       <Quote className="w-5 h-5 fill-current" />
@@ -115,12 +115,12 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ testimonials, headin
                       ))}
                     </div>
                   </div>
-                  <span className="mt-6 inline-block self-start rounded-full bg-mist px-3 py-1 text-[11px] font-semibold text-forest">
+                  <span className="mt-6 inline-block self-start rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-forest ring-1 ring-line">
                     {m.tag}
                   </span>
                   <p className="mt-4 flex-1 text-[15px] leading-relaxed text-ink/85 line-clamp-6">“{t.content}”</p>
                   <div className="mt-7 pt-6 border-t border-line flex items-center gap-3.5">
-                    <span className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-forest text-sm font-bold text-lime">
+                    <span className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-sage-deep text-sm font-bold text-forest">
                       {initials(t.name)}
                     </span>
                     <div className="min-w-0 flex-1">

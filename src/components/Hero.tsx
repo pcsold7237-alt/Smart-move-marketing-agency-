@@ -47,8 +47,6 @@ export const Hero: React.FC<HeroProps> = ({ settings, onOpenAudit, reviewCount =
   return (
     <section id="hero" className="relative bg-mist pt-[72px] lg:pt-[116px] overflow-hidden">
       {/* Decorative dot clusters */}
-      <div aria-hidden="true" className="absolute top-[130px] left-[42%] w-28 h-10 dot-grid text-forest/15 rounded-full hidden lg:block" />
-      <div aria-hidden="true" className="absolute bottom-6 left-[18%] w-24 h-10 dot-grid text-forest/15 hidden lg:block" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
         <div className="grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
@@ -167,7 +165,6 @@ export const Hero: React.FC<HeroProps> = ({ settings, onOpenAudit, reviewCount =
               {/* Sparkles */}
               <Sparkle className="absolute right-[-3%] bottom-[16%] w-9 h-9 text-lime animate-twinkle z-10 drop-shadow" />
               <Sparkle className="absolute right-[6%] bottom-[8%] w-5 h-5 text-lime animate-twinkle [animation-delay:1.2s] z-10" />
-              <div aria-hidden="true" className="absolute -bottom-6 right-[30%] w-20 h-8 dot-grid text-forest/15" />
             </div>
           </div>
         </div>

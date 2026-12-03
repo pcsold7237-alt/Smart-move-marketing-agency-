@@ -67,31 +67,31 @@ export const Navbar: React.FC<NavbarProps> = ({ settings, onOpenAudit }) => {
     <header className="fixed top-0 inset-x-0 z-[45]">
       {/* Top info bar — collapses once the page scrolls */}
       <div
-        className={`hidden lg:block bg-forest text-white/85 overflow-hidden transition-[max-height,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+        className={`hidden lg:block bg-sage text-forest overflow-hidden transition-[max-height,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
           scrolled ? 'max-h-0 opacity-0' : 'max-h-12 opacity-100'
         }`}
       >
         <div className="relative max-w-7xl mx-auto pl-8 flex items-center justify-between h-11 text-[13px]">
           <div className="flex items-center gap-7 min-w-0">
             {settings.contactPhone && (
-              <a href={`tel:${tel}`} className="flex items-center gap-2 hover:text-lime transition-colors">
-                <Phone className="w-3.5 h-3.5 text-lime" /> {settings.contactPhone}
+              <a href={`tel:${tel}`} className="flex items-center gap-2 hover:text-leaf transition-colors">
+                <Phone className="w-3.5 h-3.5 text-leaf" /> {settings.contactPhone}
               </a>
             )}
             {settings.contactEmail && (
-              <a href={`mailto:${settings.contactEmail}`} className="flex items-center gap-2 hover:text-lime transition-colors">
-                <Mail className="w-3.5 h-3.5 text-lime" /> {settings.contactEmail}
+              <a href={`mailto:${settings.contactEmail}`} className="flex items-center gap-2 hover:text-leaf transition-colors">
+                <Mail className="w-3.5 h-3.5 text-leaf" /> {settings.contactEmail}
               </a>
             )}
             {settings.officeAddress && (
               <span className="hidden xl:flex items-center gap-2 truncate">
-                <MapPin className="w-3.5 h-3.5 text-lime shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-leaf shrink-0" />
                 <span className="truncate">{settings.officeAddress}</span>
               </span>
             )}
           </div>
           {socials.length > 0 && (
-            <div className="relative h-full flex items-center gap-2 pl-14 pr-8 bg-lime [clip-path:polygon(28px_0,100%_0,100%_100%,0_100%)]">
+            <div className="relative h-full flex items-center gap-2 pr-8">
               {socials.map(({ href, Icon, label }) => (
                 <a
                   key={label}
@@ -99,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings, onOpenAudit }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid place-items-center w-7 h-7 rounded-full bg-forest text-lime hover:bg-forest-deep hover:scale-110 transition-all"
+                  className="grid place-items-center w-7 h-7 rounded-full bg-white text-forest ring-1 ring-sage-deep hover:bg-lime hover:scale-110 transition-all"
                 >
                   <Icon className="w-3.5 h-3.5" />
                 </a>

@@ -54,7 +54,7 @@ export const Team: React.FC<TeamProps> = ({ team = [], heading, settings }) => {
         ];
 
   return (
-    <section id="team" className="relative bg-white py-20 sm:py-28 overflow-hidden">
+    <section id="team" className="relative bg-mist py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {members.length === 1 ? (
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -69,7 +69,7 @@ export const Team: React.FC<TeamProps> = ({ team = [], heading, settings }) => {
                     className="w-full h-full object-contain p-8"
                   />
                 </div>
-                <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-forest px-5 py-2.5 text-[13px] font-semibold text-lime shadow-lg">
+                <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-lime px-5 py-2.5 text-[13px] font-semibold text-forest-deep shadow-lg">
                   {members[0].specialization}
                 </div>
                 <Sparkle className="absolute -top-4 -right-3 w-10 h-10 text-lime animate-twinkle" />

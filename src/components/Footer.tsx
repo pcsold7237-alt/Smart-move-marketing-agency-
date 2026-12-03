@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, services = [], onOpenA
   ].filter((s) => s.href);
 
   return (
-    <footer className="relative bg-forest-deep text-white/70">
+    <footer className="relative bg-white text-body border-t border-line">
       {/* CTA band */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
         <Reveal>
@@ -113,7 +113,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, services = [], onOpenA
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-28">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <BrandMark name={settings.logoText} light onClick={(e) => go(e, 'hero')} />
+            <BrandMark name={settings.logoText} onClick={(e) => go(e, 'hero')} />
             <p className="mt-5 max-w-sm text-[14px] leading-relaxed">
               A performance-driven 360° digital marketing agency helping eCommerce & service brands scale through
               paid ads, creative design, analytics and high-converting web solutions.
@@ -127,7 +127,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, services = [], onOpenA
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="grid place-items-center w-10 h-10 rounded-full border border-white/15 text-white transition-colors hover:bg-lime hover:border-lime hover:text-forest-deep"
+                    className="grid place-items-center w-10 h-10 rounded-full bg-mist ring-1 ring-line text-forest transition-colors hover:bg-lime hover:text-forest-deep"
                   >
                     <Icon className="w-4 h-4" />
                   </a>
@@ -137,11 +137,11 @@ export const Footer: React.FC<FooterProps> = ({ settings, services = [], onOpenA
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-semibold !text-white">Quick Links</h3>
+            <h3 className="text-sm font-semibold">Quick Links</h3>
             <ul className="mt-5 space-y-3 text-[14px]">
               {quickLinks.map((l) => (
                 <li key={l.id}>
-                  <a href={`#${l.id}`} onClick={(e) => go(e, l.id)} className="hover:text-lime transition-colors">
+                  <a href={`#${l.id}`} onClick={(e) => go(e, l.id)} className="hover:text-leaf transition-colors">
                     {l.name}
                   </a>
                 </li>
@@ -150,11 +150,11 @@ export const Footer: React.FC<FooterProps> = ({ settings, services = [], onOpenA
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold !text-white">Services</h3>
+            <h3 className="text-sm font-semibold">Services</h3>
             <ul className="mt-5 space-y-3 text-[14px]">
               {services.slice(0, 7).map((s) => (
                 <li key={s.id}>
-                  <a href="#services" onClick={(e) => go(e, 'services')} className="hover:text-lime transition-colors">
+                  <a href="#services" onClick={(e) => go(e, 'services')} className="hover:text-leaf transition-colors">
                     {s.title}
                   </a>
                 </li>
@@ -163,32 +163,32 @@ export const Footer: React.FC<FooterProps> = ({ settings, services = [], onOpenA
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold !text-white">Get In Touch</h3>
+            <h3 className="text-sm font-semibold">Get In Touch</h3>
             <ul className="mt-5 space-y-3.5 text-[14px]">
               {settings.contactPhone && (
                 <li>
-                  <a href={`tel:${settings.contactPhone.replace(/[^\d+]/g, '')}`} className="flex items-start gap-3 hover:text-lime transition-colors">
-                    <Phone className="w-4 h-4 mt-0.5 text-lime shrink-0" /> {settings.contactPhone}
+                  <a href={`tel:${settings.contactPhone.replace(/[^\d+]/g, '')}`} className="flex items-start gap-3 hover:text-leaf transition-colors">
+                    <Phone className="w-4 h-4 mt-0.5 text-leaf shrink-0" /> {settings.contactPhone}
                   </a>
                 </li>
               )}
               {settings.contactEmail && (
                 <li>
-                  <a href={`mailto:${settings.contactEmail}`} className="flex items-start gap-3 hover:text-lime transition-colors break-all">
-                    <Mail className="w-4 h-4 mt-0.5 text-lime shrink-0" /> {settings.contactEmail}
+                  <a href={`mailto:${settings.contactEmail}`} className="flex items-start gap-3 hover:text-leaf transition-colors break-all">
+                    <Mail className="w-4 h-4 mt-0.5 text-leaf shrink-0" /> {settings.contactEmail}
                   </a>
                 </li>
               )}
               {settings.officeAddress && (
                 <li className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 mt-0.5 text-lime shrink-0" /> {settings.officeAddress}
+                  <MapPin className="w-4 h-4 mt-0.5 text-leaf shrink-0" /> {settings.officeAddress}
                 </li>
               )}
             </ul>
 
             <form onSubmit={subscribe} className="mt-7">
-              <label htmlFor="newsletter" className="text-sm font-semibold text-white">Growth newsletter</label>
-              <div className="mt-3 flex items-center gap-2 rounded-full bg-white/10 p-1.5 pl-4 focus-within:ring-2 focus-within:ring-lime/60">
+              <label htmlFor="newsletter" className="text-sm font-semibold text-ink">Growth newsletter</label>
+              <div className="mt-3 flex items-center gap-2 rounded-full bg-mist ring-1 ring-line p-1.5 pl-4 focus-within:ring-2 focus-within:ring-lime/60">
                 <input
                   id="newsletter"
                   type="email"
@@ -196,14 +196,14 @@ export const Footer: React.FC<FooterProps> = ({ settings, services = [], onOpenA
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your email"
-                  className="min-w-0 flex-1 bg-transparent text-[14px] text-white placeholder:text-white/40 outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-[14px] text-ink placeholder:text-body/60 outline-none"
                 />
                 <button type="submit" aria-label="Subscribe" className="grid place-items-center w-9 h-9 shrink-0 rounded-full bg-lime text-forest-deep cursor-pointer hover:scale-105 transition-transform">
                   <Send className="w-4 h-4" />
                 </button>
               </div>
               {subscribed && (
-                <p className="mt-2 flex items-center gap-1.5 text-[12px] font-semibold text-lime" role="status">
+                <p className="mt-2 flex items-center gap-1.5 text-[12px] font-semibold text-leaf" role="status">
                   <Check className="w-3.5 h-3.5" /> Subscribed — thanks!
                 </p>
               )}
@@ -211,13 +211,13 @@ export const Footer: React.FC<FooterProps> = ({ settings, services = [], onOpenA
           </div>
         </div>
 
-        <div className="mt-14 pt-7 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[13px]">
+        <div className="mt-14 pt-7 border-t border-line flex flex-col md:flex-row items-center justify-between gap-4 text-[13px]">
           <p>© {new Date().getFullYear()} {settings.logoText || 'Smart Move Marketing Agency'}. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <button onClick={() => setLegal('privacy')} className="hover:text-lime transition-colors cursor-pointer">Privacy Policy</button>
-            <button onClick={() => setLegal('terms')} className="hover:text-lime transition-colors cursor-pointer">Terms of Service</button>
-            <button onClick={() => setLegal('cookie')} className="hover:text-lime transition-colors cursor-pointer">Cookies</button>
-            <button onClick={onOpenAdmin} className="text-white/40 hover:text-lime transition-colors cursor-pointer">Admin</button>
+            <button onClick={() => setLegal('privacy')} className="hover:text-leaf transition-colors cursor-pointer">Privacy Policy</button>
+            <button onClick={() => setLegal('terms')} className="hover:text-leaf transition-colors cursor-pointer">Terms of Service</button>
+            <button onClick={() => setLegal('cookie')} className="hover:text-leaf transition-colors cursor-pointer">Cookies</button>
+            <button onClick={onOpenAdmin} className="text-body/60 hover:text-leaf transition-colors cursor-pointer">Admin</button>
           </div>
         </div>
       </div>

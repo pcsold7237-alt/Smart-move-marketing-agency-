@@ -38,8 +38,7 @@ const steps = [
 ];
 
 export const ProcessTimeline: React.FC<ProcessTimelineProps> = ({ onOpenAudit }) => (
-  <section id="process" className="relative bg-mist py-20 sm:py-28 overflow-hidden">
-    <div aria-hidden="true" className="absolute top-10 right-[8%] w-28 h-10 dot-grid text-forest/15 hidden md:block" />
+  <section id="process" className="relative bg-white py-20 sm:py-28 overflow-hidden">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid lg:grid-cols-2 gap-6 lg:gap-16 items-end">
         <Reveal>
@@ -60,7 +59,7 @@ export const ProcessTimeline: React.FC<ProcessTimelineProps> = ({ onOpenAudit })
       <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {steps.map((s, i) => (
           <Reveal key={s.number} delay={0.08 * i} className="h-full">
-            <article className="group h-full flex flex-col rounded-[26px] bg-white p-3 shadow-[0_1px_0_rgba(15,25,19,0.04)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-28px_rgba(15,25,19,0.45)]">
+            <article className="group h-full flex flex-col rounded-[26px] bg-mist ring-1 ring-line p-3 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-28px_rgba(15,25,19,0.45)]">
               <div className="relative flex-1 p-4">
                 <span
                   aria-hidden="true"
@@ -81,10 +80,10 @@ export const ProcessTimeline: React.FC<ProcessTimelineProps> = ({ onOpenAudit })
               </div>
               <button
                 onClick={onOpenAudit}
-                className="mt-2 flex items-center justify-between rounded-[18px] bg-forest px-4 py-3 text-left cursor-pointer transition-colors hover:bg-forest-deep"
+                className="mt-2 flex items-center justify-between rounded-[18px] bg-white ring-1 ring-line px-4 py-3 text-left cursor-pointer transition-colors group-hover:bg-sage"
                 aria-label={`Start with ${s.title}`}
               >
-                <span className="text-[13px] font-semibold text-lime">{s.phase}</span>
+                <span className="text-[13px] font-semibold text-forest">{s.phase}</span>
                 <span className="grid place-items-center w-8 h-8 rounded-full bg-lime text-forest-deep transition-transform duration-500 group-hover:-rotate-45">
                   <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
                 </span>

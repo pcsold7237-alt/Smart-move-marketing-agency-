@@ -125,14 +125,14 @@ export const Marquee: React.FC<{ items: string[]; reverse?: boolean; className?:
   // Two identical halves so the -50% translate loops seamlessly.
   const half = [...row, ...row, ...row];
   return (
-    <div className={`relative overflow-hidden bg-forest py-4 sm:py-5 ${className}`} aria-label={row.join(', ')}>
+    <div className={`relative overflow-hidden bg-sage border-y border-sage-deep py-4 sm:py-5 ${className}`} aria-label={row.join(', ')}>
       <div className={`flex w-max ${reverse ? 'animate-marquee-reverse' : 'animate-marquee'} hover:[animation-play-state:paused]`}>
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>
             {half.map((text, i) => (
               <div key={`${copy}-${i}`} className="flex items-center">
-                <Asterisk className="mx-6 sm:mx-8 w-6 h-6 text-lime" strokeWidth={2.5} />
-                <span className="whitespace-nowrap text-lg sm:text-xl font-semibold text-white">{text}</span>
+                <Asterisk className="mx-6 sm:mx-8 w-5 h-5 text-leaf" strokeWidth={2.5} />
+                <span className="whitespace-nowrap text-base sm:text-lg font-semibold text-forest">{text}</span>
               </div>
             ))}
           </div>
