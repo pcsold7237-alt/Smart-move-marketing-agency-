@@ -161,7 +161,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({
                   arrowForeground: '#bdf515',
                   arrowHoverBackground: '#4f8a2a',
                 }}
-                fontSizes={{ name: '28px', designation: '15px', quote: '18px' }}
+                fontSizes={{ name: 'clamp(21px, 5.4vw, 28px)', designation: 'clamp(13px, 3.4vw, 15px)', quote: 'clamp(15px, 3.9vw, 18px)' }}
               />
             </div>
           </div>

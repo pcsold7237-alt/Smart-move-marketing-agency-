@@ -109,6 +109,30 @@ const STYLES = `
   .testimonial-container .word {
     display: inline-block;
   }
+  /* Phones: smaller frame, tighter spacing so photo, review and arrows fit together */
+  @media (max-width: 767px) {
+    .testimonial-container {
+      padding: 0.5rem 0.25rem;
+    }
+    .testimonial-container .testimonial-grid {
+      gap: 1.75rem;
+    }
+    .testimonial-container .image-container {
+      height: clamp(15rem, 42vh, 19rem);
+      width: 82%;
+      margin: 0 auto;
+    }
+    .testimonial-container .designation {
+      margin-bottom: 1rem;
+    }
+    .testimonial-container .quote {
+      line-height: 1.6;
+    }
+    .testimonial-container .arrow-buttons {
+      padding-top: 1.5rem;
+      justify-content: center;
+    }
+  }
   @media (min-width: 768px) {
     .testimonial-container .testimonial-grid {
       grid-template-columns: 1fr 1fr;
