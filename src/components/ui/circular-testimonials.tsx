@@ -70,10 +70,10 @@ const STYLES = `
     position: absolute;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: 50% 20%;
-    border-radius: 1.5rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    /* Cards are pre-cropped with transparent corners: show them whole, no frame. */
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 14px 28px rgba(15, 25, 19, 0.18));
   }
   .testimonial-container .testimonial-content {
     display: flex;

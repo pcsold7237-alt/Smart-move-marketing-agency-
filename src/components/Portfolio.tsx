@@ -5,8 +5,8 @@ import { Eyebrow, Modal, PillButton, Reveal } from './ui';
 import { reviewMeta } from '../data/reviews';
 import { CircularTestimonials } from '@/components/ui/circular-testimonials';
 
-// Square, padded version of each review screenshot (public/reviews) so the curved band never crops text.
-const reviewCard = (src: string) => src.replace(/^\/(\d+)\.jpeg$/, '/reviews/review-$1.jpg');
+// Each review screenshot cropped to just the card (no background), transparent rounded corners.
+const cleanCard = (src: string) => src.replace(/^\/(\d+)\.jpeg$/, '/reviews/clean-$1.webp');
 
 interface PortfolioProps {
   caseStudies: CaseStudy[];
@@ -150,7 +150,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({
                   quote: t.content,
                   name: t.name,
                   designation: [t.company && t.company !== t.name ? t.company : t.role, t.metric].filter(Boolean).join(' · '),
-                  src: reviewMeta(t.id).screenshot,
+                  src: cleanCard(reviewMeta(t.id).screenshot),
                 }))}
                 autoplay
                 colors={{
