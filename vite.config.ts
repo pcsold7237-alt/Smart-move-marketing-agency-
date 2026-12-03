@@ -30,7 +30,9 @@ export default defineConfig(() => {
     },
     server: {
       hmr: process.env.DISABLE_HMR !== 'true',
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      // Ignore the server's runtime JSON store — it's rewritten on every request
+      // (e.g. analytics), which otherwise triggers an endless full-page reload loop.
+      watch: process.env.DISABLE_HMR === 'true' ? null : { ignored: ['**/data/**'] },
     },
   };
 });
