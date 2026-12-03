@@ -12,7 +12,7 @@ interface PricingProps {
 export const Pricing: React.FC<PricingProps> = ({ packages, onSelectPackage, heading }) => {
   return (
     <section id="pricing" className="relative bg-mist overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+      <div className="site-container py-16 sm:py-20 lg:py-24">
         <Reveal className="text-center max-w-2xl mx-auto">
           <Eyebrow>Pricing Plans</Eyebrow>
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.15]">
@@ -23,7 +23,7 @@ export const Pricing: React.FC<PricingProps> = ({ packages, onSelectPackage, hea
           </p>
         </Reveal>
 
-        <div className="mt-14 grid lg:grid-cols-3 gap-6 items-stretch">
+        <div className="mt-10 grid lg:grid-cols-3 gap-6 items-stretch">
           {packages.map((pkg, i) => {
             const hot = !!pkg.popular;
             return (

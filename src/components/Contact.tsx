@@ -113,8 +113,8 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
   const wa = phone.replace(/[^\d]/g, '');
 
   return (
-    <section id="contact" className="relative bg-mist py-20 sm:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-6">
+    <section id="contact" className="relative bg-white py-16 sm:py-20 lg:py-24">
+      <div className="site-container grid lg:grid-cols-12 gap-6">
         {/* Info panel */}
         <Reveal className="lg:col-span-5" y={40}>
           <div className="relative h-full overflow-hidden rounded-[28px] bg-sage ring-1 ring-sage-deep p-7 sm:p-10 text-ink">
@@ -174,7 +174,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
 
         {/* Form */}
         <Reveal className="lg:col-span-7" delay={0.1} y={40}>
-          <div className="h-full rounded-[28px] bg-white ring-1 ring-line p-6 sm:p-10">
+          <div className="h-full rounded-[28px] bg-mist ring-1 ring-line p-6 sm:p-10">
             {/* Progress */}
             <ol className="flex items-center gap-2 sm:gap-3" aria-label="Form progress">
               {stepsMeta.map((label, i) => {
@@ -185,7 +185,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
                   <li key={label} className="flex items-center gap-2 sm:gap-3 flex-1 last:flex-none">
                     <span
                       className={`grid place-items-center w-9 h-9 shrink-0 rounded-full text-[13px] font-bold transition-colors ${
-                        done ? 'bg-forest text-lime' : current ? 'bg-lime text-forest-deep' : 'bg-mist text-body ring-1 ring-line'
+                        done ? 'bg-forest text-lime' : current ? 'bg-lime text-forest-deep' : 'bg-white text-body ring-1 ring-line'
                       }`}
                       aria-current={current ? 'step' : undefined}
                     >
@@ -273,7 +273,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
                                 onClick={() => set({ budget: b })}
                                 aria-pressed={formData.budget === b}
                                 className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
-                                  formData.budget === b ? 'bg-forest text-lime' : 'bg-mist ring-1 ring-line text-body hover:text-ink'
+                                  formData.budget === b ? 'bg-forest text-lime' : 'bg-white ring-1 ring-line text-body hover:text-ink'
                                 }`}
                               >
                                 {b}
@@ -305,7 +305,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
                                   onClick={() => toggleGoal(g)}
                                   aria-pressed={on}
                                   className={`flex items-center justify-between gap-2 rounded-2xl px-4 py-3 text-left text-[13px] font-medium transition-colors cursor-pointer ${
-                                    on ? 'bg-forest text-white' : 'bg-mist ring-1 ring-line text-body hover:text-ink'
+                                    on ? 'bg-forest text-white' : 'bg-white ring-1 ring-line text-body hover:text-ink'
                                   }`}
                                 >
                                   {g}
@@ -333,7 +333,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
                     {step === 3 && (
                       <div>
                         <h3 className="text-xl font-bold">Review & confirm</h3>
-                        <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 rounded-2xl bg-mist p-5 sm:p-6 text-[13px]">
+                        <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 rounded-2xl bg-white p-5 sm:p-6 text-[13px]">
                           {[
                             ['Name', formData.name],
                             ['Email', formData.email],
@@ -353,7 +353,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledPackage, onLeadSubmit
                             <dd className="mt-2 flex flex-wrap gap-1.5">
                               {formData.goals.length ? (
                                 formData.goals.map((g) => (
-                                  <span key={g} className="rounded-full bg-white ring-1 ring-line px-3 py-1 text-[12px] font-medium text-forest">{g}</span>
+                                  <span key={g} className="rounded-full bg-mist ring-1 ring-line px-3 py-1 text-[12px] font-medium text-forest">{g}</span>
                                 ))
                               ) : (
                                 <span className="text-ink">None selected</span>

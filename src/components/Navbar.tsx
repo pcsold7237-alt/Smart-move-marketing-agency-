@@ -16,7 +16,6 @@ const navLinks = [
   { name: 'About', id: 'about' },
   { name: 'Work', id: 'portfolio' },
   { name: 'Pricing', id: 'pricing' },
-  { name: 'Blog', id: 'blog' },
   { name: 'Contact', id: 'contact' },
 ];
 
@@ -69,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings, onOpenAudit }) => {
           scrolled ? 'shadow-[0_8px_30px_-12px_rgba(15,25,19,0.18)]' : 'border-b border-line'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
+        <div className="site-container h-[72px] flex items-center justify-between gap-6">
           <BrandMark name={settings.logoText} onClick={(e) => go(e, 'hero')} />
 
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Main">

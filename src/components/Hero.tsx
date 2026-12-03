@@ -48,7 +48,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onOpenAudit, reviewCount =
     <section id="hero" className="relative bg-mist pt-[72px] overflow-hidden">
       {/* Decorative dot clusters */}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div className="site-container py-12 sm:py-16 lg:py-20">
         <div className="grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
           {/* Copy */}
           <div className="lg:col-span-6 xl:col-span-6">
@@ -150,7 +150,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onOpenAudit, reviewCount =
 
               {/* Floating rating card */}
               <motion.div
-                className="absolute right-[40%] -top-3 sm:top-0 z-10 rounded-2xl bg-white px-4 py-3 shadow-[0_18px_40px_-18px_rgba(15,25,19,0.35)]"
+                className="absolute left-[6%] top-0 z-10 rounded-2xl bg-white px-4 py-3 shadow-[0_18px_40px_-18px_rgba(15,25,19,0.35)]"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: [0, -6, 0] }}
                 transition={{ opacity: { duration: 0.6, delay: 0.9 }, y: { duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 } }}

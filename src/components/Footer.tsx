@@ -14,7 +14,6 @@ const quickLinks = [
   { name: 'About Us', id: 'about' },
   { name: 'Our Work', id: 'portfolio' },
   { name: 'Pricing', id: 'pricing' },
-  { name: 'Blog', id: 'blog' },
   { name: 'Contact', id: 'contact' },
 ];
 
@@ -89,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, services = [], onOpenA
   return (
     <footer className="relative bg-white text-body border-t border-line">
       {/* CTA band */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+      <div className="site-container pt-12 sm:pt-16">
         <Reveal>
           <div className="relative overflow-hidden rounded-[28px] bg-lime px-7 py-10 sm:px-12 sm:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <Sparkle className="absolute right-[30%] -top-3 w-14 h-14 text-forest/15" />
@@ -108,7 +107,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, services = [], onOpenA
         </Reveal>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-28">
+      <div className="site-container pt-14 pb-24">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <BrandMark name={settings.logoText} onClick={(e) => go(e, 'hero')} />

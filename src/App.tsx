@@ -11,13 +11,12 @@ import { About } from './components/About';
 import { Marquee, Modal } from './components/ui';
 import { ScrollProgressBar, CookieBanner, WhatsAppButton } from './components/GlobalEnhancements';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { SiteSettings, ServiceItem, CaseStudy, Testimonial, TeamMember, PricingPackage, BlogPost, TrustedCompany, FAQItem } from './types';
-import { initialSiteSettings, initialServices, initialCaseStudies, initialTestimonials, initialTeam, initialPricing, initialBlogPosts, initialTrustedCompanies, initialFaqs } from './data/initialData';
+import { SiteSettings, ServiceItem, CaseStudy, Testimonial, TeamMember, PricingPackage, TrustedCompany, FAQItem } from './types';
+import { initialSiteSettings, initialServices, initialCaseStudies, initialTestimonials, initialTeam, initialPricing, initialTrustedCompanies, initialFaqs } from './data/initialData';
 
 const Portfolio = lazy(() => import('./components/Portfolio').then((m) => ({ default: m.Portfolio })));
 const Team = lazy(() => import('./components/Team').then((m) => ({ default: m.Team })));
 const Pricing = lazy(() => import('./components/Pricing').then((m) => ({ default: m.Pricing })));
-const Blog = lazy(() => import('./components/Blog').then((m) => ({ default: m.Blog })));
 const Contact = lazy(() => import('./components/Contact').then((m) => ({ default: m.Contact })));
 const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
@@ -31,7 +30,6 @@ export default function App() {
   const [testimonials, setTestimonials] = useState<Testimonial[]>(initialTestimonials);
   const [team, setTeam] = useState<TeamMember[]>(initialTeam);
   const [pricing, setPricing] = useState<PricingPackage[]>(initialPricing);
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>(initialBlogPosts);
   const [, setTrustedCompanies] = useState<TrustedCompany[]>(initialTrustedCompanies);
   const [, setFaqs] = useState<FAQItem[]>(initialFaqs);
 
@@ -70,11 +68,6 @@ export default function App() {
         if (data.pricing) setPricing(data.pricing);
         if (data.trustedCompanies) setTrustedCompanies(data.trustedCompanies);
         if (data.faqs) setFaqs(data.faqs);
-      }
-      const blogRes = await fetch('/api/blog');
-      if (blogRes.ok) {
-        const blogData = await blogRes.json();
-        if (blogData.blogPosts) setBlogPosts(blogData.blogPosts);
       }
     } catch (e) {
       console.warn('Using client fallback data:', e);
@@ -139,10 +132,6 @@ export default function App() {
 
           <Suspense fallback={<SectionFallback />}>
             <Pricing packages={pricing} onSelectPackage={scrollToContact} heading={settings.pricingHeading} />
-          </Suspense>
-
-          <Suspense fallback={<SectionFallback />}>
-            <Blog posts={blogPosts} heading={settings.blogHeading} />
           </Suspense>
 
           <Suspense fallback={<SectionFallback />}>

@@ -54,8 +54,8 @@ export const Team: React.FC<TeamProps> = ({ team = [], heading, settings }) => {
         ];
 
   return (
-    <section id="team" className="relative bg-white py-20 sm:py-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="team" className="relative bg-white py-16 sm:py-20 lg:py-24 overflow-hidden">
+      <div className="site-container">
         {members.length === 1 ? (
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <Reveal className="lg:col-span-5" y={40}>

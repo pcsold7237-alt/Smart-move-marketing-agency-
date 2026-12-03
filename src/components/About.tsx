@@ -44,8 +44,8 @@ export const About: React.FC<AboutProps> = ({ settings, onOpenAudit, servicesCou
   ];
 
   return (
-    <section id="about" className="relative bg-white py-20 sm:py-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="relative bg-white py-16 sm:py-20 lg:py-24 overflow-hidden">
+      <div className="site-container">
         <Reveal className="text-center max-w-3xl mx-auto">
           <Eyebrow>About Us</Eyebrow>
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.15]">
@@ -53,24 +53,19 @@ export const About: React.FC<AboutProps> = ({ settings, onOpenAudit, servicesCou
           </h2>
         </Reveal>
 
-        <div className="mt-14 sm:mt-16 grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="mt-10 sm:mt-12 grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Image stack */}
           <Reveal className="lg:col-span-6" y={40}>
             <div className="relative">
               <div className="grid grid-cols-12 gap-4">
-                <div className="col-span-8 h-48 sm:h-60 overflow-hidden rounded-[22px] group">
+                <div className="col-span-12 h-48 sm:h-56 overflow-hidden rounded-[22px] group">
                   <img src={media.aboutTop} alt="Smart Move team in a strategy session" loading="lazy" className="photo-mono w-full h-full object-cover group-hover:scale-[1.04]" />
                 </div>
-                {/* Decorative half-circles */}
-                <div className="col-span-4 flex flex-col items-center justify-start gap-1 pt-2" aria-hidden="true">
-                  <span className="w-24 h-12 rounded-t-full border border-line border-b-0" />
-                  <span className="w-24 h-12 rounded-t-full border border-line border-b-0" />
-                </div>
-                <div className="col-span-12 h-52 sm:h-64 overflow-hidden rounded-[22px] group">
+                <div className="col-span-12 h-48 sm:h-56 overflow-hidden rounded-[22px] group">
                   <img src={media.aboutBottom} alt="Designers and media buyers working together" loading="lazy" className="photo-mono w-full h-full object-cover object-[50%_35%] group-hover:scale-[1.04]" />
                 </div>
               </div>
-              <div className="absolute right-[6%] top-[38%] sm:top-[34%]">
+              <div className="absolute right-6 top-1/2 -translate-y-1/2">
                 <HireBadge onClick={onOpenAudit} size={100} />
               </div>
             </div>
@@ -111,7 +106,7 @@ export const About: React.FC<AboutProps> = ({ settings, onOpenAudit, servicesCou
         </div>
 
         {/* Stats */}
-        <div className="mt-16 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-y-10">
+        <div className="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-y-10">
           {stats.map((s, i) => (
             <Reveal
               key={s.label}

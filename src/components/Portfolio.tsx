@@ -52,8 +52,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({
           });
 
   return (
-    <section id="portfolio" className="relative bg-mist py-20 sm:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="portfolio" className="relative bg-mist py-16 sm:py-20 lg:py-24">
+      <div className="site-container">
         <Reveal className="text-center max-w-2xl mx-auto">
           <Eyebrow>Our Work</Eyebrow>
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.15]">
