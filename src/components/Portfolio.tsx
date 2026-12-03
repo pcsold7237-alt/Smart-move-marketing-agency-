@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, Play } from 'lucide-react';
+import { ArrowUpRight, Check, Play, Star } from 'lucide-react';
 import { SiteSettings, CaseStudy, Testimonial } from '../types';
 import { Eyebrow, Modal, PillButton, Reveal } from './ui';
 import { reviewMeta } from '../data/reviews';
@@ -25,31 +25,18 @@ export const Portfolio: React.FC<PortfolioProps> = ({
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
   const [selectedReview, setSelectedReview] = useState<Testimonial | null>(null);
 
-  // Prefer real case studies from the CMS; otherwise showcase verified client wins.
-  const wins: Win[] =
-    caseStudies.length > 0
-      ? caseStudies.map((c) => ({
-          id: c.id,
-          tag: c.category,
-          title: c.title,
-          client: `${c.client}${c.roas ? ` · ${c.roas}` : ''}`,
-          image: c.image,
-          onOpen: () => setSelectedCase(c),
-        }))
-      : testimonials
-          .filter((t) => reviewMeta(t.id).screenshot)
-          .slice(0, 4)
-          .map((t) => {
-            const m = reviewMeta(t.id);
-            return {
-              id: t.id,
-              tag: m.tag,
-              title: m.hook || t.content,
-              client: t.company || t.name,
-              image: m.screenshot,
-              onOpen: () => setSelectedReview(t),
-            };
-          });
+  // CMS case studies (shown only when the admin has added some).
+  const wins: Win[] = caseStudies.map((c) => ({
+    id: c.id,
+    tag: c.category,
+    title: c.title,
+    client: `${c.client}${c.roas ? ` · ${c.roas}` : ''}`,
+    image: c.image,
+    onOpen: () => setSelectedCase(c),
+  }));
+
+  // Every client review that has a real screenshot.
+  const reviews = testimonials.filter((t) => reviewMeta(t.id).screenshot);
 
   return (
     <section id="portfolio" className="relative bg-mist py-16 sm:py-20 lg:py-24">
@@ -60,8 +47,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({
             {heading || 'Work That Drives Results'}
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-body">
-            Real campaigns, real clients. Watch a full case study walkthrough and see what our clients say about
-            the results.
+            Real campaigns, real clients. Watch our case study walkthrough, then read what our clients say.
           </p>
         </Reveal>
 
@@ -143,10 +129,63 @@ export const Portfolio: React.FC<PortfolioProps> = ({
           </div>
         )}
 
+        {/* Client reviews — full screenshots, nothing cropped */}
+        {reviews.length > 0 && (
+          <div id="reviews" className="mt-16 sm:mt-20">
+            <Reveal className="text-center max-w-2xl mx-auto">
+              <Eyebrow>Client Reviews</Eyebrow>
+              <h3 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.15]">What Our Clients Say</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-body">
+                Real reviews from real clients — tap any review to read it in full.
+              </p>
+            </Reveal>
+            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              {reviews.map((t, i) => {
+                const m = reviewMeta(t.id);
+                return (
+                  <Reveal key={t.id} delay={(i % 4) * 0.06} className="h-full">
+                    <button
+                      onClick={() => setSelectedReview(t)}
+                      className="group h-full w-full flex flex-col text-left rounded-[24px] bg-white ring-1 ring-line p-3 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(15,25,19,0.45)] cursor-pointer"
+                      aria-label={`Read review from ${t.name}`}
+                    >
+                      <div className="grid place-items-center h-72 rounded-[18px] bg-mist p-3 overflow-hidden">
+                        <img
+                          src={m.screenshot}
+                          alt={`Review from ${t.name}`}
+                          loading="lazy"
+                          className="max-h-full max-w-full object-contain rounded-lg shadow-sm transition-transform duration-700 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                      <div className="flex-1 flex flex-col p-3 pt-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex gap-0.5" aria-label={`${t.rating || 5} out of 5 stars`}>
+                            {Array.from({ length: t.rating || 5 }).map((_, s) => (
+                              <Star key={s} className="w-3.5 h-3.5 text-forest fill-lime" />
+                            ))}
+                          </div>
+                          <span className="text-[11px] text-body truncate">{t.metric}</span>
+                        </div>
+                        <h4 className="mt-2.5 text-[15px] font-semibold leading-snug">{t.name}</h4>
+                        <p className="text-[12.5px] text-body truncate">
+                          {t.company && t.company !== t.name ? t.company : t.role}
+                        </p>
+                        <span className="mt-3 self-start rounded-full bg-sage px-3 py-1 text-[11px] font-semibold text-forest">
+                          {m.tag}
+                        </span>
+                      </div>
+                    </button>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
       </div>
 
       {/* Client review screenshot */}
-      <Modal open={!!selectedReview} onClose={() => setSelectedReview(null)} maxWidth="max-w-lg" label="Client review">
+      <Modal open={!!selectedReview} onClose={() => setSelectedReview(null)} maxWidth="max-w-xl" label="Client review">
         {selectedReview && (
           <div className="p-6 sm:p-8">
             <span className="inline-block rounded-full bg-sage px-3 py-1 text-[11px] font-semibold text-forest">

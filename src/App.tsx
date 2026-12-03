@@ -9,7 +9,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Marquee, Modal } from './components/ui';
-import { ScrollProgressBar, CookieBanner, WhatsAppButton } from './components/GlobalEnhancements';
+import { CookieBanner, WhatsAppButton } from './components/GlobalEnhancements';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { SiteSettings, ServiceItem, CaseStudy, Testimonial, TeamMember, PricingPackage, TrustedCompany, FAQItem } from './types';
 import { initialSiteSettings, initialServices, initialCaseStudies, initialTestimonials, initialTeam, initialPricing, initialTrustedCompanies, initialFaqs } from './data/initialData';
@@ -105,7 +105,6 @@ export default function App() {
         >
           Skip to content
         </a>
-        <ScrollProgressBar />
         <CookieBanner />
 
         <Navbar settings={settings} onOpenAdmin={openAdmin} isAdminLoggedIn={isAdminLoggedIn} onOpenAudit={scrollToContact} />

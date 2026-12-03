@@ -18,6 +18,22 @@
   --color-sage-deep: #dde9d5;
   --color-leaf: #4f8a2a;
   --color-line: #e3e9df;
+  /* shadcn-style aliases used by components in src/components/ui */
+  --color-muted: #eef2ec;
+  --color-background: #ffffff;
+  --color-foreground: #0f1913;
+  --color-muted-foreground: #56625b;
+  --color-border: #e3e9df;
+  --color-primary: #21432f;
+  --color-primary-foreground: #bdf515;
+  --color-secondary: #ecf3e7;
+  --color-secondary-foreground: #21432f;
+  --color-accent: #ecf3e7;
+  --color-accent-foreground: #21432f;
+  --color-input: #dde9d5;
+  --color-ring: #bdf515;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
